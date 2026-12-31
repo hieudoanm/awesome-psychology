@@ -1,0 +1,123 @@
+@import 'tailwindcss';
+
+@plugin 'daisyui' {
+  themes:
+    psychology-light --default,
+    psychology-dark;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'psychology-light';
+  default: true;
+  prefersdark: false;
+  color-scheme: 'light';
+  --color-base-100: oklch(1 0 0);
+  --color-base-200: oklch(0.97 0 0);
+  --color-base-300: oklch(0.92 0 0);
+  --color-base-content: oklch(0.15 0 0);
+  --color-primary: oklch(0.15 0 0);
+  --color-primary-content: oklch(0.98 0 0);
+  --color-secondary: oklch(0.4 0 0);
+  --color-secondary-content: oklch(0.98 0 0);
+  --color-accent: oklch(0.15 0 0);
+  --color-accent-content: oklch(0.98 0 0);
+  --color-neutral: oklch(0.4 0 0);
+  --color-neutral-content: oklch(0.98 0 0);
+  --color-info: oklch(0.45 0 0);
+  --color-info-content: oklch(0.98 0 0);
+  --color-success: oklch(0.5 0 0);
+  --color-success-content: oklch(0.98 0 0);
+  --color-warning: oklch(0.55 0 0);
+  --color-warning-content: oklch(0.98 0 0);
+  --color-error: oklch(0.55 0.18 25);
+  --color-error-content: oklch(0.98 0 0);
+  --radius-selector: 9999px;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'psychology-dark';
+  default: false;
+  prefersdark: true;
+  color-scheme: 'dark';
+  --color-base-100: oklch(0.14 0 0);
+  --color-base-200: oklch(0.18 0 0);
+  --color-base-300: oklch(0.24 0 0);
+  --color-base-content: oklch(0.95 0 0);
+  --color-primary: oklch(0.95 0 0);
+  --color-primary-content: oklch(0.12 0 0);
+  --color-secondary: oklch(0.7 0 0);
+  --color-secondary-content: oklch(0.12 0 0);
+  --color-accent: oklch(0.95 0 0);
+  --color-accent-content: oklch(0.12 0 0);
+  --color-neutral: oklch(0.7 0 0);
+  --color-neutral-content: oklch(0.12 0 0);
+  --color-info: oklch(0.7 0 0);
+  --color-info-content: oklch(0.12 0 0);
+  --color-success: oklch(0.7 0 0);
+  --color-success-content: oklch(0.12 0 0);
+  --color-warning: oklch(0.75 0 0);
+  --color-warning-content: oklch(0.12 0 0);
+  --color-error: oklch(0.7 0.15 25);
+  --color-error-content: oklch(0.12 0 0);
+  --radius-selector: 9999px;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Fully-rounded, flat buttons (ollama.com style) */
+.btn {
+  border-radius: 9999px;
+}
+
+@layer components {
+  .note-prose p,
+  .note-prose ul,
+  .note-prose ol {
+    margin: 0;
+  }
+
+  .note-prose ul,
+  .note-prose ol {
+    padding-left: 1.5rem;
+  }
+
+  .note-prose ul {
+    list-style: disc;
+  }
+
+  .note-prose ol {
+    list-style: decimal;
+  }
+
+  .note-prose li + li {
+    margin-top: 0.5rem;
+  }
+
+  .note-prose a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .note-prose code {
+    border-radius: 0.25rem;
+    background-color: color-mix(in oklab, currentColor 10%, transparent);
+    padding: 0.1rem 0.3rem;
+    font-size: 0.875em;
+  }
+
+  .note-prose strong {
+    font-weight: 700;
+  }
+}

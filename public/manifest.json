@@ -1,0 +1,9 @@
+{
+  "name": "Awesome Psychology",
+  "short_name": "Psychology",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#141414",
+  "theme_color": "#7c6cf0",
+  "icons": []
+}
