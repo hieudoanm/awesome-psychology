@@ -1,0 +1,10 @@
+packages:
+  - 'packages/**'
+  - '!packages/landing/out/**'
+  - '!packages/landing/.next/**'
+
+minimumReleaseAge: 0
+
+allowBuilds:
+  sharp: false
+  unrs-resolver: false

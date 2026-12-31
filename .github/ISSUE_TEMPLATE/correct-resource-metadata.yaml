@@ -1,0 +1,48 @@
+name: Correct resource metadata
+description: Correct factual metadata for an existing directory resource
+title: '[Metadata] '
+labels: documentation
+body:
+  - type: input
+    id: resource
+    attributes:
+      label: Affected resource
+      description: Name, stable ID or directory URL.
+      placeholder: example-resource
+    validations:
+      required: true
+  - type: textarea
+    id: incorrect-metadata
+    attributes:
+      label: Incorrect or missing metadata
+      description:
+        Identify the fields that need correction, such as description, category,
+        access, license, modality, platform, location or social URLs.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Proposed correction
+      description:
+        Provide concise replacement values. Leave unknown values blank rather
+        than guessing.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description:
+        Link to authoritative documentation and include the date checked.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Accuracy checks
+      options:
+        - label: The proposed values come from an authoritative public source.
+          required: true
+        - label: I am not using marketing copy or unsupported inference.
+          required: true

@@ -1,0 +1,134 @@
+name: Submit a resource
+description: Suggest a psychology resource for the structured directory
+title: '[Resource] '
+labels: enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for tools, datasets, papers, courses, organisations and other psychology resources. Please check the existing directory before submitting.
+  - type: input
+    id: name
+    attributes:
+      label: Resource name
+      description: Use the name exactly as the project or organisation does.
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Authoritative URL
+      description: Official website, repository, DOI or primary source.
+      placeholder: https://example.org/
+    validations:
+      required: true
+  - type: input
+    id: suggested-id
+    attributes:
+      label: Suggested stable ID
+      description:
+        Lowercase letters, digits and hyphens only. Maintainers may adjust it
+        for uniqueness.
+      placeholder: example-resource
+    validations:
+      required: false
+  - type: textarea
+    id: description
+    attributes:
+      label: Factual description
+      description:
+        One concise sentence explaining what the resource is and what it is used
+        for. Avoid marketing copy.
+      placeholder: Interactive working-memory exercise with educational notes.
+    validations:
+      required: true
+  - type: input
+    id: taxonomy
+    attributes:
+      label: Proposed category and subcategory
+      description: Reuse existing taxonomy values where possible.
+      placeholder: Cognitive Games / Memory
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description:
+        Headquarters city and country when known; leave blank otherwise.
+      placeholder: Boston, USA
+    validations:
+      required: false
+  - type: dropdown
+    id: access
+    attributes:
+      label: Access cost
+      description: Select unknown when cost is unclear or not applicable.
+      options:
+        - unknown
+        - free
+        - freemium
+        - paid
+        - mixed
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description:
+        SPDX-style license identifier for the primary artifact or linked source
+        repository. Leave blank when unknown.
+      placeholder: MIT
+    validations:
+      required: false
+  - type: input
+    id: modality
+    attributes:
+      label: Modality tags
+      description:
+        Semicolon-separated lowercase-hyphen psychology modality or method
+        tags. Leave blank when unknown or not applicable.
+      placeholder: memory;cognition
+    validations:
+      required: false
+  - type: input
+    id: platform
+    attributes:
+      label: Platform or language tags
+      description:
+        Semicolon-separated lowercase-hyphen implementation language or platform
+        tags. Leave blank when unknown or not applicable.
+      placeholder: nextjs;react;typescript
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Verification evidence
+      description:
+        Link to documentation supporting the description, access cost, license,
+        modality or platform. Include the date checked.
+    validations:
+      required: true
+  - type: input
+    id: social-urls
+    attributes:
+      label: Social or source URLs
+      description:
+        Optional GitHub, LinkedIn, Instagram, X or YouTube URLs, separated by
+        commas.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Submission checks
+      options:
+        - label: I checked that this resource is not already in the directory.
+          required: true
+        - label: The URL is the most authoritative public source I could find.
+          required: true
+        - label:
+            The resource is relevant to psychology or a closely related field.
+          required: true

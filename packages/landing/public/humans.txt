@@ -1,0 +1,9 @@
+/* TEAM */
+Project: Awesome Psychology
+Site: https://hieudoanm.github.io/awesome-psychology/
+Source: https://github.com/hieudoanm/awesome-psychology
+
+/* SITE */
+Last update: 2026-12-31
+Language: English
+Doctype: HTML5

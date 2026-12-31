@@ -1,0 +1,32 @@
+# Awesome Psychology
+
+> A structured, machine-readable catalogue of interactive psychology notes, validated self-report scales and cognitive games with stable identifiers, taxonomy and evidence-based decision metadata. 47 resources in 5 categories, maintained as open data.
+
+- Repository: https://github.com/hieudoanm/awesome-psychology
+- Site: https://hieudoanm.github.io/awesome-psychology/
+- Data (CSV): https://hieudoanm.github.io/awesome-psychology/data/resources.csv
+- Data (JSON): https://hieudoanm.github.io/awesome-psychology/data/resources.json
+- Data (collections): https://hieudoanm.github.io/awesome-psychology/data/collections.json
+- Data schema: https://hieudoanm.github.io/awesome-psychology/data/schema.json
+- Dataset license: CC0-1.0
+- Contributing: https://github.com/hieudoanm/awesome-psychology/blob/master/CONTRIBUTING.md
+
+## Dataset fields
+
+Resources include stable IDs, category/subcategory taxonomy, status and verification dates, authoritative URLs, social links, and decision metadata where evidenced: access cost, license, modality and platform. Empty metadata fields mean unknown or not applicable; do not infer missing values.
+
+## Collections
+
+- [All collections](https://hieudoanm.github.io/awesome-psychology/collections)
+- [Psychology Foundations](https://hieudoanm.github.io/awesome-psychology/collections/psychology-foundations)
+- [Cognitive Theory](https://hieudoanm.github.io/awesome-psychology/collections/cognitive-theory)
+- [Clinical Screening](https://hieudoanm.github.io/awesome-psychology/collections/clinical-screening)
+- [Personality Relationships and Wellbeing](https://hieudoanm.github.io/awesome-psychology/collections/personality-relationships-wellbeing)
+- [Attention Training](https://hieudoanm.github.io/awesome-psychology/collections/attention-training)
+- [Memory Training](https://hieudoanm.github.io/awesome-psychology/collections/memory-training)
+- [Reasoning Puzzles](https://hieudoanm.github.io/awesome-psychology/collections/reasoning-puzzles)
+
+## Directory
+
+- [Full directory with search and filters](https://hieudoanm.github.io/awesome-psychology/)
+- Per-resource pages live at /resources/<slug> (for example /resources/big-five-inventory); the sitemap at /sitemap.xml lists all of them.

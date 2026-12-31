@@ -1,0 +1,82 @@
+{
+  "collections": [
+    {
+      "slug": "psychology-foundations",
+      "title": "Psychology Foundations",
+      "description": "Core theory notes spanning biological cognitive developmental and social psychology.",
+      "ids": [
+        "biological-psychology",
+        "cognitive-psychology",
+        "developmental-psychology",
+        "social-psychology"
+      ]
+    },
+    {
+      "slug": "cognitive-theory",
+      "title": "Cognitive Theory",
+      "description": "Notes on attention learning memory perception and reasoning.",
+      "ids": ["attention", "learning", "memory", "perception", "reasoning"]
+    },
+    {
+      "slug": "clinical-screening",
+      "title": "Clinical Screening",
+      "description": "Educational clinical notes and validated screening instruments for anxiety and depression.",
+      "ids": [
+        "anxiety",
+        "depression",
+        "generalized-anxiety-disorder-scale",
+        "beck-depression-inventory",
+        "patient-health-questionnaire"
+      ]
+    },
+    {
+      "slug": "personality-relationships-wellbeing",
+      "title": "Personality Relationships and Wellbeing",
+      "description": "Self-report scales for personality attachment relationship quality closeness and life satisfaction.",
+      "ids": [
+        "big-five-inventory",
+        "dyadic-adjustment-scale",
+        "experiences-in-close-relationships",
+        "relationship-closeness-inventory",
+        "satisfaction-with-life-scale"
+      ]
+    },
+    {
+      "slug": "attention-training",
+      "title": "Attention Training",
+      "description": "Interactive games that exercise sustained attention inhibition and visual tracking.",
+      "ids": ["dino-run", "rock-paper-scissors", "snake"]
+    },
+    {
+      "slug": "memory-training",
+      "title": "Memory Training",
+      "description": "Interactive games that exercise working memory recognition and recall.",
+      "ids": ["memory-match", "n-back", "pi-memory-game", "recall"]
+    },
+    {
+      "slug": "reasoning-puzzles",
+      "title": "Reasoning Puzzles",
+      "description": "Logic puzzles planning games and tic-tac-toe variants for reasoning practice.",
+      "ids": [
+        "game-2048",
+        "lights-out",
+        "maze",
+        "sliding-puzzle",
+        "towers",
+        "fillomino",
+        "heyawake",
+        "masyu",
+        "norinori",
+        "nurikabe",
+        "shikaku",
+        "sudoku",
+        "tic-tac-toe-classic",
+        "tic-tac-toe-duck",
+        "tic-tac-toe-notakto",
+        "tic-tac-toe-reverse",
+        "tic-tac-toe-t3",
+        "tic-tac-toe-wild"
+      ]
+    }
+  ]
+}

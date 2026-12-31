@@ -1,0 +1,53 @@
+name: Resource Health
+
+permissions:
+  contents: read
+
+on:
+  schedule:
+    # Mondays at 06:17 UTC.
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: resource-health-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  report:
+    name: Generate resource health report
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Node.js via ovm
+        uses: hieudoanm/open.version.manager@master
+        with:
+          install: node
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate canonical data
+        run: pnpm --filter @awesome-psychology/data validate
+
+      - name: Generate reports
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p reports
+          node packages/data/scripts/enrich-github.ts --report reports/github-metadata.json
+          node packages/data/scripts/check-health.ts --output reports/resource-health.json
+
+      - name: Summarise health report
+        run: |
+          node -e "const r=require('./reports/resource-health.json'); const lines=['# Resource health report','',`Generated: ${r.generated_at}`,'',`- Total resources: ${r.total}`,`- Failures: ${r.failures}`,`- Blocked: ${r.blocked}`,`- Redirected: ${r.redirected}`,'','## Classification counts','',...Object.entries(r.summary).map(([k,v])=>`- ${k}: ${v}`)]; require('fs').writeFileSync(process.env.GITHUB_STEP_SUMMARY,lines.join('\n')+'\n',{flag:'a'})"
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: resource-health-${{ github.run_id }}
+          path: reports/*.json
+          retention-days: 30

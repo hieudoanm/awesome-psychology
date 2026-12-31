@@ -1,0 +1,167 @@
+@import 'tailwindcss';
+@plugin 'daisyui' {
+  themes:
+    awesome-psychology-light --default,
+    awesome-psychology-dark;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'awesome-psychology-light';
+  default: true;
+  prefersdark: false;
+  color-scheme: 'light';
+  /* Base — warm white surfaces, deep navy ink */
+  --color-base-100: oklch(1 0 0);
+  --color-base-200: oklch(0.97 0 0);
+  --color-base-300: oklch(0.92 0 0);
+  --color-base-content: oklch(0.15 0 0);
+  /* Primary — muted teal */
+  --color-primary: oklch(0.15 0 0);
+  --color-primary-content: oklch(0.98 0 0);
+  /* Secondary — violet */
+  --color-secondary: oklch(0.4 0 0);
+  --color-secondary-content: oklch(0.98 0 0);
+  /* Accent — teal */
+  --color-accent: oklch(0.15 0 0);
+  --color-accent-content: oklch(0.98 0 0);
+  /* Neutral — deep navy */
+  --color-neutral: oklch(0.4 0 0);
+  --color-neutral-content: oklch(0.98 0 0);
+  /* Semantic */
+  --color-info: oklch(0.45 0 0);
+  --color-info-content: oklch(0.98 0 0);
+  --color-success: oklch(0.5 0 0);
+  --color-success-content: oklch(0.98 0 0);
+  --color-warning: oklch(0.55 0 0);
+  --color-warning-content: oklch(0.98 0 0);
+  --color-error: oklch(0.55 0.18 25);
+  --color-error-content: oklch(0.98 0 0);
+  /* Shape and Depth */
+  --radius-selector: 9999px;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'awesome-psychology-dark';
+  default: false;
+  prefersdark: true;
+  color-scheme: 'dark';
+  /* Base — deep navy surfaces, warm off-white ink */
+  --color-base-100: oklch(0.14 0 0);
+  --color-base-200: oklch(0.18 0 0);
+  --color-base-300: oklch(0.24 0 0);
+  --color-base-content: oklch(0.95 0 0);
+  /* Primary — muted teal */
+  --color-primary: oklch(0.95 0 0);
+  --color-primary-content: oklch(0.12 0 0);
+  /* Secondary — violet */
+  --color-secondary: oklch(0.7 0 0);
+  --color-secondary-content: oklch(0.12 0 0);
+  /* Accent — teal */
+  --color-accent: oklch(0.95 0 0);
+  --color-accent-content: oklch(0.12 0 0);
+  /* Neutral */
+  --color-neutral: oklch(0.7 0 0);
+  --color-neutral-content: oklch(0.12 0 0);
+  /* Semantic */
+  --color-info: oklch(0.7 0 0);
+  --color-info-content: oklch(0.12 0 0);
+  --color-success: oklch(0.7 0 0);
+  --color-success-content: oklch(0.12 0 0);
+  --color-warning: oklch(0.75 0 0);
+  --color-warning-content: oklch(0.12 0 0);
+  --color-error: oklch(0.7 0.15 25);
+  --color-error-content: oklch(0.12 0 0);
+  /* Shape and Depth */
+  --radius-selector: 9999px;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* theme toggle icons: moon shows in light mode, sun in dark mode */
+[data-theme='awesome-psychology-dark'] .theme-icon-moon,
+[data-theme='awesome-psychology-light'] .theme-icon-sun {
+  display: none;
+}
+
+/* ---------- outline buttons: soften so they don't overpower ---------- */
+
+/* Fully-rounded, flat buttons (ollama.com style) */
+.btn {
+  border-radius: 9999px;
+}
+
+/* Sticky-footer layout: page <main> grows, footer stays at the bottom. */
+body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Terminals stay dark in every theme: re-scope the neutral tokens that
+   .mockup-code reads. */
+.mockup-code {
+  --color-neutral: oklch(0.15 0 0);
+  --color-neutral-content: oklch(0.95 0 0);
+}
+
+/* Terminal's dim token uses base-content — invisible on the dark bg. */
+.mockup-code .text-base-content\/50 {
+  color: color-mix(in oklch, var(--color-neutral-content) 50%, transparent);
+}
+
+@layer components {
+  .note-prose p,
+  .note-prose ul,
+  .note-prose ol {
+    margin: 0;
+  }
+
+  .note-prose ul,
+  .note-prose ol {
+    padding-left: 1.5rem;
+  }
+
+  .note-prose ul {
+    list-style: disc;
+  }
+
+  .note-prose ol {
+    list-style: decimal;
+  }
+
+  .note-prose li + li {
+    margin-top: 0.5rem;
+  }
+
+  .note-prose a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .note-prose code {
+    border-radius: 0.25rem;
+    background-color: color-mix(in oklab, currentColor 10%, transparent);
+    padding: 0.1rem 0.3rem;
+    font-size: 0.875em;
+  }
+
+  .note-prose strong {
+    font-weight: 700;
+  }
+}

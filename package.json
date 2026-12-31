@@ -1,16 +1,15 @@
 {
-  "name": "awesome-psychology",
+  "name": "@awesome-psychology/workspace",
   "version": "0.0.1",
   "private": true,
-  "description": "Interactive psychology notes, validated self-report scales and cognitive games",
+  "description": "awesome-psychology — curated directory of psychology resources",
   "keywords": [
+    "awesome",
     "psychology",
-    "education",
-    "cognitive-games",
-    "self-report-scales",
-    "learning"
+    "directory",
+    "resources"
   ],
-  "license": "MIT",
+  "license": "CC0-1.0",
   "author": {
     "name": "hieudoanm",
     "email": "hieu.doan.professional@gmail.com",
@@ -21,45 +20,26 @@
     "node": "26.15.1"
   },
   "scripts": {
-    "dev": "next dev --turbopack -p 3200",
-    "build": "next build",
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
-    "format": "prettier --cache --write .",
-    "test": "vitest run",
-    "test:coverage": "vitest run --coverage",
-    "prebuild": "rimraf .next out"
-  },
-  "dependencies": {
-    "marked": "18.4.5",
-    "next": "16.5.3",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "react-icons": "5.7.0",
-    "yaml": "2.9.1"
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "lint:awesome": "awesome-lint README.md",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "format": "turbo run format",
+    "prepare": "husky || true"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.5",
-    "@testing-library/jest-dom": "8.0.0",
-    "@testing-library/react": "16.3.3",
-    "@testing-library/user-event": "14.6.15",
-    "@types/node": "26.6.12",
-    "@types/react": "19.3.4",
-    "@types/react-dom": "19.3.0",
-    "@vitest/coverage-v8": "5.1.2",
-    "babel-plugin-react-compiler": "1.0.0",
-    "daisyui": "5.8.3",
-    "eslint": "10.17.0",
-    "eslint-config-next": "16.5.3",
-    "fake-indexeddb": "6.2.9",
-    "jsdom": "31.3.0",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "awesome-lint": "2.3.0",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.1",
     "prettier": "3.10.3",
     "prettier-plugin-tailwindcss": "0.8.1",
-    "raw-loader": "4.0.2",
-    "rimraf": "6.1.7",
-    "tailwindcss": "4.3.5",
-    "typescript": "6.0.3",
-    "typescript-eslint": "8.79.0",
-    "vitest": "5.1.2"
+    "turbo": "2.11.18"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,mjs,cjs,json,jsonc,md,mdx,css,scss,html,yml,yaml}": "prettier --cache --write"
   }
 }

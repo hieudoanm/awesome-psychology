@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hieudoanm.github.io/awesome-psychology/data/schema.json",
+  "title": "Awesome Psychology Resource Dataset",
+  "description": "Versioned data contract for the Awesome Psychology machine-readable resource exports. JSON exports use camelCase properties; CSV uses the snake_case columns declared in x-csv.columns.",
+  "x-version": "1.0.0",
+  "x-dataset": "awesome-psychology-resources",
+  "x-stability": {
+    "id": "Resource IDs are stable permanent identifiers and must never be renamed or reused for a different resource.",
+    "compatibility": "Adding optional fields or controlled vocabulary values is a minor schema change. Renaming fields, removing fields, changing field meanings or changing the multivalue delimiter is a major schema change.",
+    "emptyMetadata": "Empty metadata strings mean unknown, unverified or not applicable. Consumers must not infer missing values."
+  },
+  "x-csv": {
+    "columns": [
+      "name",
+      "id",
+      "description",
+      "city",
+      "country",
+      "category",
+      "subcategory",
+      "status",
+      "last_verified",
+      "url",
+      "github_url",
+      "linkedin_url",
+      "instagram_url",
+      "twitter_url",
+      "youtube_url",
+      "access",
+      "license",
+      "modality",
+      "platform"
+    ],
+    "delimiter": ",",
+    "multivalueDelimiter": ";",
+    "encoding": "utf-8",
+    "quoting": "RFC4180"
+  },
+  "x-controlled-vocabularies": {
+    "status": ["active", "archived", "discontinued", "unknown"],
+    "access": ["free", "freemium", "paid", "mixed"],
+    "modality": [
+      "assessment",
+      "attention",
+      "behavior",
+      "cognition",
+      "development",
+      "memory",
+      "personality",
+      "relationships",
+      "wellbeing"
+    ]
+  },
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "id",
+      "description",
+      "city",
+      "country",
+      "category",
+      "subcategory",
+      "status",
+      "lastVerified",
+      "type",
+      "slug",
+      "url",
+      "githubUrl",
+      "linkedinUrl",
+      "instagramUrl",
+      "twitterUrl",
+      "youtubeUrl",
+      "access",
+      "license",
+      "modality",
+      "platform"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Display name as the organisation or project uses it."
+      },
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "description": "Stable permanent lowercase-hyphen resource identifier."
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1,
+        "description": "One factual concise description."
+      },
+      "city": {
+        "type": "string"
+      },
+      "country": {
+        "type": "string"
+      },
+      "category": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Broad taxonomy grouping. Existing values should be reused where possible."
+      },
+      "subcategory": {
+        "type": "string",
+        "description": "Taxonomy refinement within category."
+      },
+      "status": {
+        "type": "string",
+        "enum": ["active", "archived", "discontinued", "unknown"],
+        "description": "Lifecycle state. unknown means insufficient evidence."
+      },
+      "lastVerified": {
+        "type": "string",
+        "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "YYYY-MM-DD when the primary source was actually checked; empty when never verified."
+      },
+      "type": {
+        "type": "string",
+        "description": "Coarse derived resource type, not a canonical CSV column."
+      },
+      "slug": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "description": "URL-safe derived slug, currently identical to id."
+      },
+      "url": {
+        "type": "string",
+        "format": "uri",
+        "description": "Authoritative primary public source."
+      },
+      "githubUrl": {
+        "type": "string",
+        "description": "GitHub repository or organisation URL, or empty."
+      },
+      "linkedinUrl": {
+        "type": "string"
+      },
+      "instagramUrl": {
+        "type": "string"
+      },
+      "twitterUrl": {
+        "type": "string"
+      },
+      "youtubeUrl": {
+        "type": "string"
+      },
+      "access": {
+        "type": "string",
+        "enum": ["", "free", "freemium", "paid", "mixed"],
+        "description": "Cost of access when supported by authoritative evidence."
+      },
+      "license": {
+        "type": "string",
+        "pattern": "^$|^[A-Za-z0-9][A-Za-z0-9.+-]*$",
+        "description": "SPDX-style licence identifier for the primary artifact or linked source repository; other means a non-standard or unrecognised licence."
+      },
+      "modality": {
+        "type": "string",
+        "pattern": "^$|^[a-z0-9]+(-[a-z0-9]+)*(;[a-z0-9]+(-[a-z0-9]+)*)*$",
+        "description": "Semicolon-separated lowercase-hyphen psychology domain tags.",
+        "x-values": [
+          "assessment",
+          "attention",
+          "behavior",
+          "cognition",
+          "development",
+          "memory",
+          "personality",
+          "relationships",
+          "wellbeing"
+        ]
+      },
+      "platform": {
+        "type": "string",
+        "pattern": "^$|^[a-z0-9]+(-[a-z0-9]+)*(;[a-z0-9]+(-[a-z0-9]+)*)*$",
+        "description": "Semicolon-separated lowercase-hyphen implementation language or platform tags."
+      }
+    }
+  },
+  "x-license": "CC0-1.0"
+}

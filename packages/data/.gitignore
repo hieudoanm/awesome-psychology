@@ -1,0 +1,5 @@
+# Generated artifacts
+resources.db
+
+resource-health-report.json
+github-metadata-report.json
