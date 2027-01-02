@@ -2,11 +2,11 @@
   "name": "@awesome-psychology/workspace",
   "version": "0.0.1",
   "private": true,
-  "description": "awesome-psychology — curated directory of psychology resources",
+  "description": "awesome-psychology — interactive psychology roadmap and curated resource dataset",
   "keywords": [
     "awesome",
     "psychology",
-    "directory",
+    "roadmap",
     "resources"
   ],
   "license": "CC0-1.0",

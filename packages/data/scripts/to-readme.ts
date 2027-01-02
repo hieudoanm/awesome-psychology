@@ -11,6 +11,7 @@ import { listCategories, parseResources } from '../resources.ts';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CSV_PATH = join(HERE, '..', 'resources.csv');
 const COLLECTIONS_PATH = join(HERE, '..', 'collections.json');
+const ROADMAP_PATH = join(HERE, '..', 'roadmap.json');
 const README_PATH = join(HERE, '..', '..', '..', 'README.md');
 
 const REPO = 'https://github.com/hieudoanm/awesome-psychology';
@@ -26,7 +27,6 @@ const SOCIAL_LABELS = [
 
 const items = parseResources(readFileSync(CSV_PATH, 'utf8'));
 const categories = listCategories(items);
-const types = [...new Set(items.map((item) => item.type))].sort();
 const subcategories = new Set(items.map((item) => item.subcategory)).size;
 
 const collections = (
@@ -39,6 +39,17 @@ const collections = (
     }[];
   }
 ).collections;
+
+const roadmap = JSON.parse(readFileSync(ROADMAP_PATH, 'utf8')) as {
+  description: string;
+  stages: {
+    id: string;
+    title: string;
+    summary: string;
+    outcome: string;
+    groups: { resourceIds: string[] }[];
+  }[];
+};
 
 const tagText = (value: string): string => value.split(';').join('/');
 
@@ -143,6 +154,7 @@ const categoryNav = markdownTable(
 const contents = [
   'Overview',
   'At a glance',
+  'Roadmap',
   'Explore categories',
   'Featured collections',
   'Featured resources',
@@ -155,17 +167,32 @@ const contents = [
   .map((heading) => `- [${heading}](#${slugify(heading)})`)
   .join('\n');
 
+const roadmapTopicCount = roadmap.stages.reduce(
+  (total, stage) =>
+    total +
+    stage.groups.reduce((count, group) => count + group.resourceIds.length, 0),
+  0
+);
+
 const atAGlance = markdownTable(
-  ['', '', '', ''],
+  ['', '', '', '', ''],
   [
     [
       `**${items.length}** resources`,
+      `**${roadmap.stages.length}** stages`,
+      `**${roadmapTopicCount}** roadmap topics`,
       `**${categories.length}** categories`,
-      `**${types.length}** types`,
       `**${collections.length}** collections`,
     ],
   ]
 );
+
+const roadmapLines = roadmap.stages
+  .map(
+    (stage) =>
+      `- [${stage.title}](${SITE}/#${stage.id}) - ${sentence(stage.summary)} _Outcome: ${sentence(stage.outcome)}_`
+  )
+  .join('\n');
 
 // One entry per name; prefer the non-paper/software record when a name
 // appears both as a methods paper and as the tool itself.
@@ -216,11 +243,11 @@ const markdown = `# Awesome Psychology [![Awesome](https://awesome.re/badge.svg)
 
 ${badge('resources', String(items.length), '2dd4bf')} ${badge('categories', String(categories.length), '7c6cf0')} [![Contributors](https://img.shields.io/github/contributors/${REPO.replace('https://github.com/', '')})](${REPO}/graphs/contributors) [![Stars](https://img.shields.io/github/stars/${REPO.replace('https://github.com/', '')}?style=flat)](${REPO})
 
-![Awesome Psychology — a structured psychology database](assets/branding/svg/og.svg)
+![Awesome Psychology — an interactive psychology roadmap](assets/branding/svg/og.svg)
 
-A structured, machine-readable catalogue of interactive psychology learning resources.
+An interactive, machine-readable psychology roadmap and catalogue of learning resources.
 
-Discover theory notes, validated self-report scales and cognitive games designed for interactive learning — with stable identifiers, taxonomy and reusable open-data exports.
+Follow a staged path through theory notes, clinical explainers, validated self-report scales, reflective practices and cognitive games — with stable identifiers, local progress tracking and reusable open-data exports.
 
 
 ## Contents
@@ -229,13 +256,21 @@ ${contents}
 
 ## Overview
 
-Awesome Psychology is a curated, community-maintained catalogue of interactive psychology learning resources: theory notes, clinical explainers, reflective practices, validated self-report scales and cognitively meaningful games. It is built for students, educators, self-learners, clinicians-in-training and developers exploring how psychological knowledge can be taught interactively.
+Awesome Psychology is a curated, community-maintained interactive roadmap through psychology learning resources: theory notes, clinical explainers, reflective practices, validated self-report scales and cognitively meaningful games. It is built for students, educators, self-learners, clinicians-in-training and developers exploring how psychological knowledge can be taught interactively.
 
-The catalogue is maintained as structured data — one row per resource in \`packages/data/resources.csv\` — and rendered both here and on the searchable website. Beyond names, descriptions and links, entries can carry decision metadata such as access cost, license, psychology modality and implementation platform when those facts are supported by authoritative sources. The same canonical data powers CSV, JSON and SQLite exports, making the project reusable as a dataset rather than only readable as a list.
+Resources remain structured data — one row per resource in \`packages/data/resources.csv\` — while \`packages/data/roadmap.json\` orders every resource into a staged learning path. The website renders that roadmap first, with clickable topic guidance and browser-local progress tracking, followed by the searchable directory. Beyond names, descriptions and links, entries can carry decision metadata such as access cost, license, psychology modality and implementation platform when those facts are supported by authoritative sources. The same canonical data powers CSV, JSON and SQLite exports, making the project reusable as a dataset rather than only readable as a list.
 
 ## At a glance
 
 ${atAGlance}
+
+## Roadmap
+
+${roadmap.description} The roadmap is maintained in \`packages/data/roadmap.json\` as ordering and grouping over stable resource IDs; every catalogue resource is mapped exactly once.
+
+${roadmapLines}
+
+_Open the [interactive roadmap](${SITE}/#roadmap) to track progress locally in your browser._
 
 ## Explore categories
 
@@ -257,17 +292,18 @@ The [news feed](${SITE}/news) tracks noteworthy announcements and writing across
 
 ## Resource directory
 
-The full catalogue below is generated from \`packages/data/resources.csv\`. Parenthesised values are labelled decision metadata for access cost, license, implementation platform and psychology modality when available. The [website](${SITE}) adds full-text search across those fields, filtering by type, access, license, modality and platform, structured detail pages, and machine-readable CSV/JSON downloads.
+The full catalogue below is generated from \`packages/data/resources.csv\` and powers the roadmap above. Parenthesised values are labelled decision metadata for access cost, license, implementation platform and psychology modality when available. The [website](${SITE}) adds full-text search across those fields, filtering by type, access, license, modality and platform, structured detail pages, and machine-readable CSV/JSON downloads.
 
 ${sections}
 ---
 
 ## Contributing
 
-Help grow the interactive psychology catalogue. Contributions of useful educational notes, evidence-based self-report instruments and cognitively meaningful interactive exercises are welcome — use the resource-specific issue forms to submit a resource, correct metadata or report a stale entry, or add it directly in a pull request.
+Help grow the interactive psychology roadmap and catalogue. Contributions of useful educational notes, evidence-based self-report instruments and cognitively meaningful interactive exercises are welcome — use the resource-specific issue forms to submit a resource, correct metadata or report a stale entry, or add it directly in a pull request.
 
 - Entries live in \`packages/data/resources.csv\` — one row per resource, see [CONTRIBUTING.md](CONTRIBUTING.md) for the format.
 - Curated collections live in \`packages/data/collections.json\`.
+- Roadmap ordering lives in \`packages/data/roadmap.json\`.
 - The README is generated by \`packages/data/scripts/to-readme.ts\` — edit the data files, not this file.
 
 ## Inclusion criteria
@@ -282,9 +318,9 @@ A resource belongs in the directory when it:
 
 ## About
 
-Awesome Psychology exists to make interactive psychology learning navigable and computable: a single, structured, openly licensed map of notes, scales and exercises. The project is maintained by [@hieudoanm](https://github.com/hieudoanm) and the community; entries are added and reviewed through resource-specific issue intake and pull requests.
+Awesome Psychology exists to make interactive psychology learning navigable and computable: a single, structured, openly licensed roadmap through notes, scales and exercises. The project is maintained by [@hieudoanm](https://github.com/hieudoanm) and the community; entries are added and reviewed through resource-specific issue intake and pull requests.
 
-Data sources: \`packages/data/resources.csv\` (resources), \`packages/data/collections.json\` (collections). Exports are generated into the landing site, this README and \`resources.db\` — all reproducible via the scripts in \`packages/data/scripts/\`.
+Data sources: \`packages/data/resources.csv\` (resources), \`packages/data/collections.json\` (collections), \`packages/data/roadmap.json\` (roadmap ordering). Exports are generated into the landing site, this README and \`resources.db\` — all reproducible via the scripts in \`packages/data/scripts/\`.
 `;
 
 writeFileSync(README_PATH, markdown);

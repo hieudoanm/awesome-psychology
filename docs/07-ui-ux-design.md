@@ -5,33 +5,32 @@ static website.
 
 ## Design goal
 
-The site should feel like a trustworthy research directory: dense enough to scan
-hundreds of resources, but structured enough to support deliberate filtering. It
-is not a marketing landing page and should not use persuasive or promotional
-copy.
+The site should feel like a trustworthy learning roadmap backed by a research
+directory: structured enough to guide a first-time learner, but dense enough to
+scan hundreds of resources deliberately. It is not a marketing landing page and
+should not use persuasive or promotional copy.
 
 ## Information architecture
 
 ### Global chrome
 
-The shared navigation contains the project identity, links to Collections and
-News, the GitHub repository and a theme toggle. The footer identifies the
-project as a structured psychology database and states the CC0 licence.
+The shared navigation contains the project identity, links to Roadmap,
+Directory, Collections, Games and News, the GitHub repository and a theme
+toggle. The footer identifies the project as an interactive psychology roadmap
+and states the CC0 licence.
 
 ### Home
 
-The home page is the primary directory interface, not a separate brochure. Its
+The home page is the primary roadmap interface, not a separate brochure. Its
 order is:
 
-1. hero statement and search;
-2. catalogue counts;
-3. category cards;
-4. featured collections;
-5. featured resources;
-6. full searchable/filterable directory.
+1. roadmap positioning, counts and primary actions;
+2. interactive staged roadmap;
+3. explanatory usage guidance and clinical-scope cautions;
+4. full searchable/filterable directory.
 
-This order supports both exploratory browsing and direct search without hiding
-the catalogue behind marketing sections.
+This order supports guided learning first while keeping the complete catalogue
+one anchor jump away. It does not hide the directory behind marketing sections.
 
 ### Resource pages
 
@@ -58,12 +57,25 @@ directory on the home page.
 
 ## Interaction design
 
+### Roadmap progression
+
+Roadmap topics are clickable cards grouped inside numbered stages. Clicking a
+topic opens a dialog-style detail drawer with stage/group context, resource
+metadata, usage guidance, clinical caution where relevant and actions. Users can
+mark a topic `done`, `learning` or `skipped`, or clear its state.
+
+Progress is stored only in `localStorage` under
+`awesome-psychology-roadmap-progress`. A summary header exposes counts and
+percentage completion. State color must always be paired with icons/text because
+color alone is not accessible. The drawer closes through a labelled button, the
+backdrop and Escape.
+
 ### Search
 
-The hero search submits to `/?q=<query>`. In the directory, search is instant
-and client-side. Search matches multiple factual fields rather than only names
-because users often remember a method, location or platform rather than an exact
-title.
+The directory search submits to `/?q=<query>#directory`. In the directory,
+search is instant and client-side. Search matches multiple factual fields rather
+than only names because users often remember a method, location or platform
+rather than an exact title.
 
 ### Filtering
 
@@ -78,9 +90,10 @@ clearing filters.
 ### Shareable state
 
 Filter state belongs in the URL because shortlists are a core output of the
-product. State is written with `replaceState` rather than push navigation so
-adjusting controls does not create browser-history noise. The Share button
-copies the exact current URL.
+product. The `#directory` fragment is preserved when state is mirrored. State is
+written with `replaceState` rather than push navigation so adjusting controls
+does not create browser-history noise. The Share button copies the exact current
+URL.
 
 ### Resource metadata display
 
@@ -132,8 +145,10 @@ meaning.
   applicable.
 - Filter chips expose `aria-pressed`.
 - Result counts use a polite live region.
-- Keyboard users can reach search, filters, cards, external actions and
-  clear/share controls in a logical order.
+- Keyboard users can reach roadmap topics, progress controls, search, filters,
+  cards, external actions and clear/share controls in a logical order.
+- The roadmap topic drawer exposes dialog semantics and can be closed with
+  Escape.
 - Focus states must remain visible in both themes.
 - Color is not the only indicator of meaning; text labels accompany badges and
   metadata.
@@ -143,6 +158,11 @@ meaning.
 
 ## Responsive behavior
 
+- Roadmap stage connectors compress without horizontal scrolling.
+- Topic cards move from one column to two and then three columns as width
+  allows.
+- The topic drawer is full-width on small screens and a side panel on larger
+  screens.
 - Search and filters stack on narrow screens.
 - Card grids move from one column to two and then three/four columns as width
   allows.

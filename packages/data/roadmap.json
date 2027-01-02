@@ -1,0 +1,171 @@
+{
+  "slug": "psychology",
+  "title": "Psychology Roadmap",
+  "description": "A step-by-step interactive path through psychology foundations, clinical literacy, self-assessment, reflective practice and cognitive training.",
+  "stages": [
+    {
+      "id": "foundations",
+      "title": "Build the foundations",
+      "summary": "Start with the four major lenses psychologists use to explain mind and behaviour.",
+      "outcome": "You can compare biological, cognitive, developmental and social explanations of the same behaviour.",
+      "groups": [
+        {
+          "id": "core-perspectives",
+          "title": "Core perspectives",
+          "summary": "One interactive note for each foundational perspective.",
+          "resourceIds": [
+            "biological-psychology",
+            "cognitive-psychology",
+            "developmental-psychology",
+            "social-psychology"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cognitive-processes",
+      "title": "Model cognitive processes",
+      "summary": "Break cognition into the processes that support learning, perception and problem solving.",
+      "outcome": "You can describe how attention, learning, memory, perception and reasoning interact.",
+      "groups": [
+        {
+          "id": "process-notes",
+          "title": "Process notes",
+          "summary": "Read these as a connected sequence rather than isolated topics.",
+          "resourceIds": [
+            "attention",
+            "learning",
+            "memory",
+            "perception",
+            "reasoning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinical-literacy",
+      "title": "Develop clinical literacy",
+      "summary": "Learn how anxiety and depression are described educationally, then inspect validated screening instruments.",
+      "outcome": "You can distinguish educational screening from diagnosis and interpret common instruments cautiously.",
+      "groups": [
+        {
+          "id": "clinical-concepts",
+          "title": "Clinical concepts",
+          "summary": "Conceptual explainers before measurement tools.",
+          "resourceIds": ["anxiety", "depression"]
+        },
+        {
+          "id": "clinical-screening",
+          "title": "Screening instruments",
+          "summary": "Explore the structure and scoring of commonly used self-report screeners.",
+          "resourceIds": [
+            "generalized-anxiety-disorder-scale",
+            "beck-depression-inventory",
+            "patient-health-questionnaire"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "self-assessment-practice",
+      "title": "Assess and reflect",
+      "summary": "Use structured self-report instruments and reflective practices to examine personality, relationships and wellbeing.",
+      "outcome": "You can use self-assessment as a reflective prompt while recognising its limits.",
+      "groups": [
+        {
+          "id": "self-report-scales",
+          "title": "Self-report scales",
+          "summary": "Measure traits, relationship patterns and life satisfaction educationally.",
+          "resourceIds": [
+            "big-five-inventory",
+            "dyadic-adjustment-scale",
+            "experiences-in-close-relationships",
+            "relationship-closeness-inventory",
+            "satisfaction-with-life-scale"
+          ]
+        },
+        {
+          "id": "reflective-practices",
+          "title": "Reflective practices",
+          "summary": "Connect measurement to practical reflection and responsible help-seeking.",
+          "resourceIds": ["counselling", "journaling", "mindfulness"]
+        }
+      ]
+    },
+    {
+      "id": "attention-training",
+      "title": "Train attention",
+      "summary": "Practise sustained attention, inhibition and visual tracking with short interactive games.",
+      "outcome": "You can connect game demands to the attention systems introduced earlier.",
+      "groups": [
+        {
+          "id": "attention-exercises",
+          "title": "Attention exercises",
+          "summary": "Short games for practising control and monitoring.",
+          "resourceIds": ["dino-run", "rock-paper-scissors", "snake"]
+        }
+      ]
+    },
+    {
+      "id": "memory-training",
+      "title": "Train memory",
+      "summary": "Exercise working memory, recognition and recall through progressively different game mechanics.",
+      "outcome": "You can distinguish rehearsal, updating, recognition and free recall in practice.",
+      "groups": [
+        {
+          "id": "memory-exercises",
+          "title": "Memory exercises",
+          "summary": "Interactive games mapped to distinct memory demands.",
+          "resourceIds": ["memory-match", "n-back", "pi-memory-game", "recall"]
+        }
+      ]
+    },
+    {
+      "id": "reasoning-training",
+      "title": "Train reasoning",
+      "summary": "Finish with constraint puzzles, logic grids and adversarial games that exercise planning and inference.",
+      "outcome": "You can practise constraint satisfaction, lookahead and hypothesis testing across varied puzzle formats.",
+      "groups": [
+        {
+          "id": "planning-constraints",
+          "title": "Planning and constraints",
+          "summary": "Open-ended planning puzzles with visible state transitions.",
+          "resourceIds": [
+            "game-2048",
+            "lights-out",
+            "maze",
+            "sliding-puzzle",
+            "towers"
+          ]
+        },
+        {
+          "id": "nikoli-logic",
+          "title": "Nikoli logic puzzles",
+          "summary": "Rule-based deduction puzzles with global constraints.",
+          "resourceIds": [
+            "fillomino",
+            "heyawake",
+            "masyu",
+            "norinori",
+            "nurikabe",
+            "shikaku",
+            "sudoku"
+          ]
+        },
+        {
+          "id": "adversarial-reasoning",
+          "title": "Adversarial reasoning",
+          "summary": "Tic-tac-toe variants for lookahead, adaptation and strategic reasoning.",
+          "resourceIds": [
+            "tic-tac-toe-classic",
+            "tic-tac-toe-duck",
+            "tic-tac-toe-notakto",
+            "tic-tac-toe-reverse",
+            "tic-tac-toe-t3",
+            "tic-tac-toe-wild"
+          ]
+        }
+      ]
+    }
+  ]
+}

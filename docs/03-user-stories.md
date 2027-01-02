@@ -6,13 +6,13 @@ enhancement.
 
 ## Personas
 
-| Persona       | Context                                                                    | Primary success metric                                                                     |
-| ------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Learner       | Wants structured, interactive entry points into psychology learning        | Finds a relevant note, assessment, practice or game in a few interactions                  |
-| Educator      | Wants credible learning materials and examples                             | Finds concise resources that can be shared or reused in teaching                           |
-| Data consumer | Wants to analyse or reuse the catalogue                                    | Downloads stable machine-readable exports with documented semantics                        |
-| Contributor   | Knows a missing, incorrect or stale resource                               | Submits evidence through the correct path without learning internal implementation details |
-| Maintainer    | Owns quality, taxonomy and currency over time                              | Detects drift, reviews evidence and regenerates deterministic outputs safely               |
+| Persona       | Context                                                         | Primary success metric                                                                     |
+| ------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Learner       | Wants a structured interactive path through psychology learning | Understands what to learn next and tracks topic progress locally                           |
+| Educator      | Wants credible learning materials and examples                  | Finds concise resources that can be shared or reused in teaching                           |
+| Data consumer | Wants to analyse or reuse the catalogue                         | Downloads stable machine-readable exports with documented semantics                        |
+| Contributor   | Knows a missing, incorrect or stale resource                    | Submits evidence through the correct path without learning internal implementation details |
+| Maintainer    | Owns quality, taxonomy and currency over time                   | Detects drift, reviews evidence and regenerates deterministic outputs safely               |
 
 ## Stories and acceptance scenarios
 
@@ -31,19 +31,21 @@ Acceptance criteria:
 - opening a resource card leads to a detail page with the authoritative primary
   link.
 
-### US-2 — Student finds learning materials
+### US-2 — Student follows a learning path
 
-> As a student, I want to browse notes, practices, assessments and curated
-> collections so that I can choose an appropriate learning path without reading
-> the entire catalogue.
+> As a student, I want a staged roadmap through notes, practices, assessments
+> and games so that I can choose what to learn next without reading the entire
+> catalogue.
 
 Acceptance criteria:
 
-- learning resources are grouped into meaningful subcategories;
-- collection pages show curated membership rather than every loosely related
-  item;
-- resource descriptions remain factual and concise;
-- resource links open the authoritative interactive page or primary source.
+- every catalogue resource appears exactly once in the staged roadmap;
+- stages and groups explain their intended learning outcome;
+- clicking a topic opens guidance and links to the interactive resource and
+  catalogue entry;
+- users can mark topics done, learning or skipped;
+- progress persists locally without an account or server;
+- clinical content explicitly remains educational rather than diagnostic.
 
 ### US-3 — Data consumer reuses the catalogue
 
@@ -52,7 +54,8 @@ Acceptance criteria:
 
 Acceptance criteria:
 
-- `/data/resources.json` and `/data/resources.csv` are publicly available;
+- `/data/resources.json`, `/data/resources.csv` and `/data/roadmap.json` are
+  publicly available;
 - `schema.json` documents CSV columns, JSON fields, controlled values and
   compatibility rules;
 - IDs are lowercase-hyphen permanent identifiers;
@@ -121,7 +124,7 @@ Acceptance criteria:
 Acceptance criteria:
 
 - validation catches missing required fields, duplicate IDs/URLs, invalid
-  controlled values and broken collection references;
+  controlled values, broken collection references and roadmap coverage errors;
 - generated README/JSON/public mirrors are reproducible from source data;
 - CI fails when generated committed output is stale;
 - warnings are meaningful and reviewed rather than silently ignored.

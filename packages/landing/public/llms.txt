@@ -1,13 +1,15 @@
 # Awesome Psychology
 
-> A structured, machine-readable catalogue of interactive psychology notes, validated self-report scales and cognitive games with stable identifiers, taxonomy and evidence-based decision metadata. 47 resources in 5 categories, maintained as open data.
+> An interactive, machine-readable psychology roadmap and catalogue of notes, validated self-report scales, reflective practices and cognitive games with stable identifiers, taxonomy and evidence-based decision metadata. 47 resources in 5 categories, maintained as open data.
 
 - Repository: https://github.com/hieudoanm/awesome-psychology
 - Site: https://hieudoanm.github.io/awesome-psychology/
 - Data (CSV): https://hieudoanm.github.io/awesome-psychology/data/resources.csv
 - Data (JSON): https://hieudoanm.github.io/awesome-psychology/data/resources.json
 - Data (collections): https://hieudoanm.github.io/awesome-psychology/data/collections.json
-- Data schema: https://hieudoanm.github.io/awesome-psychology/data/schema.json
+- Data (roadmap): https://hieudoanm.github.io/awesome-psychology/data/roadmap.json
+- Resource schema: https://hieudoanm.github.io/awesome-psychology/data/schema.json
+- Roadmap schema: https://hieudoanm.github.io/awesome-psychology/data/roadmap.schema.json
 - Dataset license: CC0-1.0
 - Contributing: https://github.com/hieudoanm/awesome-psychology/blob/master/CONTRIBUTING.md
 
@@ -28,5 +30,6 @@ Resources include stable IDs, category/subcategory taxonomy, status and verifica
 
 ## Directory
 
-- [Full directory with search and filters](https://hieudoanm.github.io/awesome-psychology/)
+- [Interactive psychology roadmap](https://hieudoanm.github.io/awesome-psychology/#roadmap)
+- [Full directory with search and filters](https://hieudoanm.github.io/awesome-psychology/#directory)
 - Per-resource pages live at /resources/<slug> (for example /resources/big-five-inventory); the sitemap at /sitemap.xml lists all of them.

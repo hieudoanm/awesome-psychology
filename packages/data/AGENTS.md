@@ -1,8 +1,9 @@
 # AGENTS.md — packages/data
 
-Canonical dataset for awesome-psychology: `resources.csv` plus a validator,
-versioned schema and export scripts. The landing consumes generated JSON at
-build time; generated artifacts must be refreshed with the export scripts.
+Canonical dataset for awesome-psychology: `resources.csv`, curated collections,
+`roadmap.json` ordering, validators, versioned schemas and export scripts. The
+landing consumes generated JSON at build time; generated artifacts must be
+refreshed with the export scripts.
 
 ## Commands
 
@@ -21,9 +22,15 @@ pnpm format          # prettier --write
 
 ## Conventions
 
-- `resources.csv` is the **only** content source — edit rows here, never copy
-  entries into the landing or hand-edit the generated `README.md`,
+- `resources.csv` is the **only** resource content source — edit rows here,
+  never copy entries into the landing or hand-edit the generated `README.md`,
   `resources.json` or `resources.db`.
+- `roadmap.json` is the **only** roadmap ordering source. It may group and order
+  stable resource IDs, but it must not duplicate resource content or define
+  resources missing from `resources.csv`; every catalogue resource is mapped
+  exactly once.
+- `roadmap.schema.json` documents the roadmap contract; `schema.json` remains
+  the resource-dataset contract.
 - `schema.json` is the versioned machine-readable data contract. Its CSV column
   list and controlled vocabularies must stay in sync with `resources.ts`; the
   validator checks that synchronisation.

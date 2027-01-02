@@ -143,10 +143,13 @@ const Directory: FC<DirectoryProps> = ({ items, categories, types }) => {
     if (modality !== ALL) params.set('modality', modality);
     if (platform !== ALL) params.set('platform', platform);
     const qs = params.toString();
+    const base = `${window.location.pathname}${window.location.hash}`;
     window.history.replaceState(
       null,
       '',
-      qs === '' ? window.location.pathname : `?${qs}`
+      qs === ''
+        ? base
+        : `${window.location.pathname}?${qs}${window.location.hash}`
     );
   }, [
     hydrated,

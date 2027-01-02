@@ -16,7 +16,7 @@ describe('HeroSearch', () => {
     const input = screen.getByRole('searchbox');
     fireEvent.change(input, { target: { value: 'cortex' } });
     fireEvent.submit(input.closest('form')!);
-    expect(push).toHaveBeenCalledWith('/?q=cortex');
+    expect(push).toHaveBeenCalledWith('/?q=cortex#directory');
   });
 
   it('pushes bare home for empty queries', () => {
@@ -24,6 +24,6 @@ describe('HeroSearch', () => {
     const input = screen.getByRole('searchbox');
     fireEvent.change(input, { target: { value: '   ' } });
     fireEvent.submit(input.closest('form')!);
-    expect(push).toHaveBeenCalledWith('/');
+    expect(push).toHaveBeenCalledWith('/#directory');
   });
 });

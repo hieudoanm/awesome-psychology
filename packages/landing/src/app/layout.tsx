@@ -22,11 +22,11 @@ const SITE_URL = 'https://hieudoanm.github.io/awesome-psychology';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Awesome Psychology — structured psychology database',
+    default: 'Awesome Psychology — interactive psychology roadmap',
     template: '%s — Awesome Psychology',
   },
   description:
-    'A structured, machine-readable catalogue of interactive psychology notes, validated self-report scales and cognitive games.',
+    'An interactive psychology roadmap through notes, validated self-report scales, reflective practices and cognitive games.',
   icons: {
     icon: [
       { url: `${BASE}/favicon.ico`, sizes: 'any' },
@@ -40,14 +40,14 @@ export const metadata: Metadata = {
     'awesome list',
     'cognitive games',
     'self-report scales',
-    'directory',
+    'roadmap',
   ],
   authors: [{ name: 'hieudoan', url: GITHUB }],
   category: 'science',
   openGraph: {
-    title: 'Awesome Psychology — structured psychology database',
+    title: 'Awesome Psychology — interactive psychology roadmap',
     description:
-      'Interactive psychology notes, validated self-report scales and cognitive games — structured, searchable and machine-readable.',
+      'A step-by-step interactive psychology roadmap with notes, scales, reflective practices, games and machine-readable open data.',
     images: ['/og.png'],
   },
   twitter: { card: 'summary_large_image', images: ['/og.png'] },
@@ -61,7 +61,7 @@ const JSON_LD = {
       name: 'Awesome Psychology',
       url: `${SITE_URL}/`,
       description:
-        'A structured, machine-readable catalogue of interactive psychology notes, validated self-report scales and cognitive games.',
+        'An interactive psychology roadmap through notes, validated self-report scales, reflective practices and cognitive games.',
     },
     {
       '@type': 'Dataset',
@@ -80,6 +80,21 @@ const JSON_LD = {
           '@type': 'DataDownload',
           encodingFormat: 'application/json',
           contentUrl: `${SITE_URL}/data/resources.json`,
+        },
+      ],
+    },
+    {
+      '@type': 'Dataset',
+      name: 'Awesome Psychology Roadmap Dataset',
+      url: `${SITE_URL}/data/roadmap.json`,
+      description:
+        'Stage and group ordering for the interactive psychology roadmap, referencing stable resource identifiers.',
+      license: 'https://creativecommons.org/publicdomain/zero/1.0/',
+      distribution: [
+        {
+          '@type': 'DataDownload',
+          encodingFormat: 'application/json',
+          contentUrl: `${SITE_URL}/data/roadmap.json`,
         },
       ],
     },
@@ -108,6 +123,8 @@ const RootLayout: FC<{ children: ReactNode }> = ({ children }) => {
           name="Awesome Psychology"
           logoSrc={LOGO}
           links={[
+            { label: 'Roadmap', href: '/#roadmap' },
+            { label: 'Directory', href: '/#directory' },
             { label: 'Collections', href: '/collections' },
             { label: 'Games', href: '/games/psychology' },
             { label: 'News', href: '/news' },
@@ -117,7 +134,7 @@ const RootLayout: FC<{ children: ReactNode }> = ({ children }) => {
         {children}
         <Footer
           name="Awesome Psychology"
-          tagline="Interactive psychology catalogue · CC0"
+          tagline="Interactive psychology roadmap · CC0"
           githubUrl={GITHUB}
         />
       </body>

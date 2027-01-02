@@ -14,6 +14,8 @@ const DATA_DIR = join(HERE, '..');
 const LANDING = join(HERE, '..', '..', 'landing');
 const CSV_PATH = join(DATA_DIR, 'resources.csv');
 const COLLECTIONS_PATH = join(DATA_DIR, 'collections.json');
+const ROADMAP_PATH = join(DATA_DIR, 'roadmap.json');
+const ROADMAP_SCHEMA_PATH = join(DATA_DIR, 'roadmap.schema.json');
 const SCHEMA_PATH = join(DATA_DIR, 'schema.json');
 const OUT_PATH = join(LANDING, 'src', 'data', 'resources.json');
 const PUBLIC_DIR = join(LANDING, 'public');
@@ -42,6 +44,8 @@ writeFileSync(OUT_PATH, `${JSON.stringify(items, null, 2)}\n`);
 mkdirSync(PUBLIC_DATA, { recursive: true });
 copyFileSync(CSV_PATH, join(PUBLIC_DATA, 'resources.csv'));
 copyFileSync(COLLECTIONS_PATH, join(PUBLIC_DATA, 'collections.json'));
+copyFileSync(ROADMAP_PATH, join(PUBLIC_DATA, 'roadmap.json'));
+copyFileSync(ROADMAP_SCHEMA_PATH, join(PUBLIC_DATA, 'roadmap.schema.json'));
 copyFileSync(SCHEMA_PATH, join(PUBLIC_DATA, 'schema.json'));
 writeFileSync(
   join(PUBLIC_DATA, 'resources.json'),
@@ -57,14 +61,16 @@ const collectionLines = collections
 
 const llms = `# Awesome Psychology
 
-> A structured, machine-readable catalogue of interactive psychology notes, validated self-report scales and cognitive games with stable identifiers, taxonomy and evidence-based decision metadata. ${items.length} resources in ${listCategories(items).length} categories, maintained as open data.
+> An interactive, machine-readable psychology roadmap and catalogue of notes, validated self-report scales, reflective practices and cognitive games with stable identifiers, taxonomy and evidence-based decision metadata. ${items.length} resources in ${listCategories(items).length} categories, maintained as open data.
 
 - Repository: ${REPO}
 - Site: ${SITE}/
 - Data (CSV): ${SITE}/data/resources.csv
 - Data (JSON): ${SITE}/data/resources.json
 - Data (collections): ${SITE}/data/collections.json
-- Data schema: ${SITE}/data/schema.json
+- Data (roadmap): ${SITE}/data/roadmap.json
+- Resource schema: ${SITE}/data/schema.json
+- Roadmap schema: ${SITE}/data/roadmap.schema.json
 - Dataset license: CC0-1.0
 - Contributing: ${REPO}/blob/master/CONTRIBUTING.md
 
@@ -79,7 +85,8 @@ ${collectionLines}
 
 ## Directory
 
-- [Full directory with search and filters](${SITE}/)
+- [Interactive psychology roadmap](${SITE}/#roadmap)
+- [Full directory with search and filters](${SITE}/#directory)
 - Per-resource pages live at /resources/<slug> (for example /resources/big-five-inventory); the sitemap at /sitemap.xml lists all of them.
 `;
 

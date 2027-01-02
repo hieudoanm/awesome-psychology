@@ -7,7 +7,8 @@ Quality gates and test layers for a data-centric static product.
 1. Preserve canonical data integrity.
 2. Keep schema, parser, validator and exporters synchronised.
 3. Prevent stale generated artifacts from reaching deployment.
-4. Verify directory interaction and static rendering behavior.
+4. Verify roadmap progression, directory interaction and static rendering
+   behavior.
 5. Detect regressions before GitHub Pages deployment.
 6. Provide maintainers with actionable health signals rather than noisy
    automation.
@@ -31,7 +32,8 @@ Covers:
 - semicolon-separated tag syntax and duplicate tags;
 - schema/parser column synchronisation;
 - collection slug uniqueness;
-- collection member existence and duplicates.
+- collection member existence and duplicates;
+- roadmap structure, member existence, duplicates and exact catalogue coverage.
 
 Validation warnings are part of the quality signal. They currently include
 suspected duplicate display names and placeholder locations. Persistent warnings
@@ -46,9 +48,11 @@ Command:
 pnpm --filter @awesome-psychology/data test
 ```
 
-The Node test suite covers parser/derivation behavior in `resources.ts`,
-including schema expectations around columns, parsing and type derivation. Add
-focused tests whenever schema semantics or derivation rules change.
+The Node test suite covers parser/derivation behavior in `resources.ts` and
+roadmap ordering/coverage validation in `roadmap.ts`, including schema
+expectations around columns, parsing, type derivation and exact resource
+mapping. Add focused tests whenever schema semantics, derivation rules or
+roadmap invariants change.
 
 ## Layer 3 — export freshness
 
@@ -107,6 +111,7 @@ pnpm --filter @awesome-psychology/landing test:coverage
 
 Current tests cover areas such as:
 
+- roadmap resolution, topic drawer interaction and local progress persistence;
 - directory filtering and interaction behavior;
 - cards and shared molecule chrome;
 - static page smoke behavior;
@@ -192,9 +197,9 @@ For UI changes, typecheck, lint, tests and production build are mandatory.
 
 ## Test data policy
 
-Do not fabricate realistic-looking psychology resources in canonical data
-solely for tests. Parser and component tests should use inline fixtures or
-test-local objects. Canonical rows must represent real, reviewed resources.
+Do not fabricate realistic-looking psychology resources in canonical data solely
+for tests. Parser and component tests should use inline fixtures or test-local
+objects. Canonical rows must represent real, reviewed resources.
 
 ## Known testing gaps
 

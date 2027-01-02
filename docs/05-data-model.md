@@ -15,6 +15,13 @@ directory entry.
 A collection is a curated grouping in `packages/data/collections.json`. It
 references resources by stable `id` and has its own slug, title and description.
 
+### Roadmap
+
+A roadmap is the canonical learning-path structure in
+`packages/data/roadmap.json`. It references resources by stable `id` and
+contains only ordering, grouping and educational stage framing. Resource content
+remains in `resources.csv`.
+
 ### News item
 
 A news item is one row in `packages/landing/public/data/news.csv`. It is
@@ -44,7 +51,7 @@ Canonical column order is defined by `RESOURCES_CSV_COLUMNS` and mirrored in
 | `youtube_url`   | optional             | YouTube channel URL.                                                              |
 | `access`        | optional             | `free`, `freemium`, `paid` or `mixed`; blank when unknown/not applicable.         |
 | `license`       | optional             | SPDX-style licence identifier or `other`; blank when unknown/not applicable.      |
-| `modality`      | optional             | Semicolon-separated controlled lowercase-hyphen psychology method tags.         |
+| `modality`      | optional             | Semicolon-separated controlled lowercase-hyphen psychology method tags.           |
 | `platform`      | optional             | Semicolon-separated lowercase-hyphen implementation/platform tags.                |
 
 The CSV is UTF-8 and uses RFC 4180 quoting. Multivalue metadata uses `;` as its
@@ -88,8 +95,8 @@ Adding a modality is a vocabulary/schema change and must be synchronised across
 
 `license` uses an SPDX-style token or `other`. `platform` uses lowercase-hyphen
 language/platform tags such as `nextjs`, `react`, `typescript`, `javascript` or
-`python`. Platform values are useful only when meaningful to users; do
-not copy repository language statistics blindly when the primary artifact is not
+`python`. Platform values are useful only when meaningful to users; do not copy
+repository language statistics blindly when the primary artifact is not
 software.
 
 ## Derived fields
@@ -131,6 +138,48 @@ Rules:
 - a resource may appear in multiple collections;
 - collections are curated and should remain focused.
 
+## Roadmap model
+
+`roadmap.json` has the shape:
+
+```json
+{
+  "slug": "psychology",
+  "title": "Psychology Roadmap",
+  "description": "A step-by-step interactive path…",
+  "stages": [
+    {
+      "id": "memory-training",
+      "title": "Train memory",
+      "summary": "Exercise working memory…",
+      "outcome": "You can distinguish…",
+      "groups": [
+        {
+          "id": "memory-exercises",
+          "title": "Memory exercises",
+          "summary": "Interactive games mapped to memory demands.",
+          "resourceIds": ["memory-match", "n-back", "recall"]
+        }
+      ]
+    }
+  ]
+}
+```
+
+Rules:
+
+- roadmap, stage and group IDs are lowercase-hyphen and unique within their
+  namespace;
+- every `resourceIds` entry must resolve to an existing resource ID;
+- a resource may appear only once in the roadmap;
+- every catalogue resource must appear exactly once;
+- ordering of stages, groups and resource IDs is editorial and user-visible;
+- roadmap copy must not duplicate resource descriptions or redefine resources.
+
+`roadmap.schema.json` documents the machine-readable contract. Structural
+coverage validation is enforced by `validateRoadmap` because exact catalogue
+coverage cannot be expressed by JSON Schema alone.
+
 ## Validation rules
 
 The validator fails on:
@@ -146,7 +195,9 @@ The validator fails on:
 - schema/parser CSV-column mismatch;
 - missing collection title/description;
 - duplicate collection slugs;
-- duplicate or unknown resource IDs in collections.
+- duplicate or unknown resource IDs in collections;
+- malformed roadmap/stage/group IDs or missing roadmap copy;
+- duplicate, unknown or unmapped resource IDs in the roadmap.
 
 The validator warns but does not fail on:
 
@@ -186,7 +237,9 @@ and can be regenerated at any time.
 
 ## Schema versioning
 
-`schema.json` currently declares `x-version: 1.0.0`.
+`schema.json` currently declares `x-version: 1.0.0` for resources;
+`roadmap.schema.json` independently declares `x-version: 1.0.0` for roadmap
+structure.
 
 Compatibility rules:
 

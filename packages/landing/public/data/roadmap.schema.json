@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hieudoanm.github.io/awesome-psychology/data/roadmap.schema.json",
+  "title": "Awesome Psychology Roadmap Dataset",
+  "description": "Versioned data contract for the Awesome Psychology learning roadmap. The roadmap orders and groups stable resource identifiers defined by resources.csv; it must never define new resources.",
+  "x-version": "1.0.0",
+  "x-dataset": "awesome-psychology-roadmap",
+  "x-stability": {
+    "resourceIds": "Resource identifiers refer to the permanent ids in resources.csv. Renaming or reusing a resource id is a major schema change in the resource dataset and also breaks roadmap compatibility.",
+    "coverage": "The canonical roadmap is expected to map every active catalogue resource exactly once. Consumers should treat ordering and grouping as editorial structure, not resource metadata.",
+    "compatibility": "Adding optional roadmap fields is a minor schema change. Renaming fields, removing fields or changing identifier semantics is a major schema change."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["slug", "title", "description", "stages"],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "summary", "outcome", "groups"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outcome": {
+            "type": "string",
+            "minLength": 1
+          },
+          "groups": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "title", "summary", "resourceIds"],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "summary": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "resourceIds": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                  },
+                  "uniqueItems": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-license": "CC0-1.0"
+}

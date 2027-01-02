@@ -9,6 +9,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { parseResources, RESOURCES_CSV_COLUMNS } from '../resources.ts';
+import { validateRoadmap, type RoadmapDefinition } from '../roadmap.ts';
 
 interface DatasetSchema {
   'x-version': string;
@@ -23,6 +24,7 @@ interface DatasetSchema {
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CSV_PATH = join(HERE, '..', 'resources.csv');
 const COLLECTIONS_PATH = join(HERE, '..', 'collections.json');
+const ROADMAP_PATH = join(HERE, '..', 'roadmap.json');
 const SCHEMA_PATH = join(HERE, '..', 'schema.json');
 const schema = JSON.parse(readFileSync(SCHEMA_PATH, 'utf8')) as DatasetSchema;
 
@@ -185,6 +187,11 @@ for (const collection of collections) {
     }
   }
 }
+
+const roadmap = JSON.parse(
+  readFileSync(ROADMAP_PATH, 'utf8')
+) as RoadmapDefinition;
+errors.push(...validateRoadmap(roadmap, seenIds));
 
 for (const warning of warnings) console.warn(`warning: ${warning}`);
 if (errors.length > 0) {

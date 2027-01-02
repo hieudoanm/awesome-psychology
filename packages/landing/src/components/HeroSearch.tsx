@@ -12,7 +12,9 @@ const HeroSearch: FC = () => {
   const submit = (event: FormEvent) => {
     event.preventDefault();
     const q = query.trim();
-    router.push(q === '' ? '/' : `/?q=${encodeURIComponent(q)}`);
+    router.push(
+      q === '' ? '/#directory' : `/?q=${encodeURIComponent(q)}#directory`
+    );
   };
 
   return (
@@ -23,8 +25,8 @@ const HeroSearch: FC = () => {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search tools, datasets, papers, institutions…"
-          aria-label="Search the psychology database"
+          placeholder="Search notes, scales, games and practices…"
+          aria-label="Search the psychology directory"
           className="grow text-base"
         />
         <kbd className="kbd kbd-sm hidden sm:inline-flex">↵</kbd>

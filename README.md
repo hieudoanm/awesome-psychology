@@ -2,17 +2,18 @@
 
 ![resources](https://img.shields.io/badge/resources-47-2dd4bf) ![categories](https://img.shields.io/badge/categories-5-7c6cf0) [![Contributors](https://img.shields.io/github/contributors/hieudoanm/awesome-psychology)](https://github.com/hieudoanm/awesome-psychology/graphs/contributors) [![Stars](https://img.shields.io/github/stars/hieudoanm/awesome-psychology?style=flat)](https://github.com/hieudoanm/awesome-psychology)
 
-![Awesome Psychology — a structured psychology database](assets/branding/svg/og.svg)
+![Awesome Psychology — an interactive psychology roadmap](assets/branding/svg/og.svg)
 
-A structured, machine-readable catalogue of interactive psychology learning resources.
+An interactive, machine-readable psychology roadmap and catalogue of learning resources.
 
-Discover theory notes, validated self-report scales and cognitive games designed for interactive learning — with stable identifiers, taxonomy and reusable open-data exports.
+Follow a staged path through theory notes, clinical explainers, validated self-report scales, reflective practices and cognitive games — with stable identifiers, local progress tracking and reusable open-data exports.
 
 
 ## Contents
 
 - [Overview](#overview)
 - [At a glance](#at-a-glance)
+- [Roadmap](#roadmap)
 - [Explore categories](#explore-categories)
 - [Featured collections](#featured-collections)
 - [Featured resources](#featured-resources)
@@ -28,15 +29,29 @@ Discover theory notes, validated self-report scales and cognitive games designed
 
 ## Overview
 
-Awesome Psychology is a curated, community-maintained catalogue of interactive psychology learning resources: theory notes, clinical explainers, reflective practices, validated self-report scales and cognitively meaningful games. It is built for students, educators, self-learners, clinicians-in-training and developers exploring how psychological knowledge can be taught interactively.
+Awesome Psychology is a curated, community-maintained interactive roadmap through psychology learning resources: theory notes, clinical explainers, reflective practices, validated self-report scales and cognitively meaningful games. It is built for students, educators, self-learners, clinicians-in-training and developers exploring how psychological knowledge can be taught interactively.
 
-The catalogue is maintained as structured data — one row per resource in `packages/data/resources.csv` — and rendered both here and on the searchable website. Beyond names, descriptions and links, entries can carry decision metadata such as access cost, license, psychology modality and implementation platform when those facts are supported by authoritative sources. The same canonical data powers CSV, JSON and SQLite exports, making the project reusable as a dataset rather than only readable as a list.
+Resources remain structured data — one row per resource in `packages/data/resources.csv` — while `packages/data/roadmap.json` orders every resource into a staged learning path. The website renders that roadmap first, with clickable topic guidance and browser-local progress tracking, followed by the searchable directory. Beyond names, descriptions and links, entries can carry decision metadata such as access cost, license, psychology modality and implementation platform when those facts are supported by authoritative sources. The same canonical data powers CSV, JSON and SQLite exports, making the project reusable as a dataset rather than only readable as a list.
 
 ## At a glance
 
-|                  |                  |             |                   |
-| ---------------- | ---------------- | ----------- | ----------------- |
-| **47** resources | **5** categories | **4** types | **7** collections |
+|                  |              |                       |                  |                   |
+| ---------------- | ------------ | --------------------- | ---------------- | ----------------- |
+| **47** resources | **7** stages | **47** roadmap topics | **5** categories | **7** collections |
+
+## Roadmap
+
+A step-by-step interactive path through psychology foundations, clinical literacy, self-assessment, reflective practice and cognitive training. The roadmap is maintained in `packages/data/roadmap.json` as ordering and grouping over stable resource IDs; every catalogue resource is mapped exactly once.
+
+- [Build the foundations](https://hieudoanm.github.io/awesome-psychology/#foundations) - Start with the four major lenses psychologists use to explain mind and behaviour. _Outcome: You can compare biological, cognitive, developmental and social explanations of the same behaviour._
+- [Model cognitive processes](https://hieudoanm.github.io/awesome-psychology/#cognitive-processes) - Break cognition into the processes that support learning, perception and problem solving. _Outcome: You can describe how attention, learning, memory, perception and reasoning interact._
+- [Develop clinical literacy](https://hieudoanm.github.io/awesome-psychology/#clinical-literacy) - Learn how anxiety and depression are described educationally, then inspect validated screening instruments. _Outcome: You can distinguish educational screening from diagnosis and interpret common instruments cautiously._
+- [Assess and reflect](https://hieudoanm.github.io/awesome-psychology/#self-assessment-practice) - Use structured self-report instruments and reflective practices to examine personality, relationships and wellbeing. _Outcome: You can use self-assessment as a reflective prompt while recognising its limits._
+- [Train attention](https://hieudoanm.github.io/awesome-psychology/#attention-training) - Practise sustained attention, inhibition and visual tracking with short interactive games. _Outcome: You can connect game demands to the attention systems introduced earlier._
+- [Train memory](https://hieudoanm.github.io/awesome-psychology/#memory-training) - Exercise working memory, recognition and recall through progressively different game mechanics. _Outcome: You can distinguish rehearsal, updating, recognition and free recall in practice._
+- [Train reasoning](https://hieudoanm.github.io/awesome-psychology/#reasoning-training) - Finish with constraint puzzles, logic grids and adversarial games that exercise planning and inference. _Outcome: You can practise constraint satisfaction, lookahead and hypothesis testing across varied puzzle formats._
+
+_Open the [interactive roadmap](https://hieudoanm.github.io/awesome-psychology/#roadmap) to track progress locally in your browser._
 
 ## Explore categories
 
@@ -77,7 +92,7 @@ The [news feed](https://hieudoanm.github.io/awesome-psychology/news) tracks note
 
 ## Resource directory
 
-The full catalogue below is generated from `packages/data/resources.csv`. Parenthesised values are labelled decision metadata for access cost, license, implementation platform and psychology modality when available. The [website](https://hieudoanm.github.io/awesome-psychology) adds full-text search across those fields, filtering by type, access, license, modality and platform, structured detail pages, and machine-readable CSV/JSON downloads.
+The full catalogue below is generated from `packages/data/resources.csv` and powers the roadmap above. Parenthesised values are labelled decision metadata for access cost, license, implementation platform and psychology modality when available. The [website](https://hieudoanm.github.io/awesome-psychology) adds full-text search across those fields, filtering by type, access, license, modality and platform, structured detail pages, and machine-readable CSV/JSON downloads.
 
 ## Assessment Scales
 
@@ -188,10 +203,11 @@ The full catalogue below is generated from `packages/data/resources.csv`. Parent
 
 ## Contributing
 
-Help grow the interactive psychology catalogue. Contributions of useful educational notes, evidence-based self-report instruments and cognitively meaningful interactive exercises are welcome — use the resource-specific issue forms to submit a resource, correct metadata or report a stale entry, or add it directly in a pull request.
+Help grow the interactive psychology roadmap and catalogue. Contributions of useful educational notes, evidence-based self-report instruments and cognitively meaningful interactive exercises are welcome — use the resource-specific issue forms to submit a resource, correct metadata or report a stale entry, or add it directly in a pull request.
 
 - Entries live in `packages/data/resources.csv` — one row per resource, see [CONTRIBUTING.md](CONTRIBUTING.md) for the format.
 - Curated collections live in `packages/data/collections.json`.
+- Roadmap ordering lives in `packages/data/roadmap.json`.
 - The README is generated by `packages/data/scripts/to-readme.ts` — edit the data files, not this file.
 
 ## Inclusion criteria
@@ -206,6 +222,6 @@ A resource belongs in the directory when it:
 
 ## About
 
-Awesome Psychology exists to make interactive psychology learning navigable and computable: a single, structured, openly licensed map of notes, scales and exercises. The project is maintained by [@hieudoanm](https://github.com/hieudoanm) and the community; entries are added and reviewed through resource-specific issue intake and pull requests.
+Awesome Psychology exists to make interactive psychology learning navigable and computable: a single, structured, openly licensed roadmap through notes, scales and exercises. The project is maintained by [@hieudoanm](https://github.com/hieudoanm) and the community; entries are added and reviewed through resource-specific issue intake and pull requests.
 
-Data sources: `packages/data/resources.csv` (resources), `packages/data/collections.json` (collections). Exports are generated into the landing site, this README and `resources.db` — all reproducible via the scripts in `packages/data/scripts/`.
+Data sources: `packages/data/resources.csv` (resources), `packages/data/collections.json` (collections), `packages/data/roadmap.json` (roadmap ordering). Exports are generated into the landing site, this README and `resources.db` — all reproducible via the scripts in `packages/data/scripts/`.

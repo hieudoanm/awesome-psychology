@@ -15,7 +15,8 @@ The dataset intentionally includes heterogeneous resource types. Coarse types
 are derived rather than hand-maintained:
 
 - theory and clinical notes across major psychology domains;
-- reflective practices such as mindfulness, journaling and counselling education;
+- reflective practices such as mindfulness, journaling and counselling
+  education;
 - validated self-report assessments for personality, relationships, wellbeing,
   anxiety and depression;
 - interactive cognitive games spanning attention, memory and reasoning.
@@ -23,12 +24,25 @@ are derived rather than hand-maintained:
 Intentional paper/tool pairs may share a display name while remaining separate
 records because they represent different artifacts.
 
+## Canonical roadmap
+
+`roadmap.json` orders every resource into seven staged learning phases:
+foundations, cognitive processes, clinical literacy, self-assessment and
+reflective practice, attention training, memory training and reasoning training.
+Stages contain focused groups and concise outcomes. The file stores ordering,
+grouping and educational structure only — resource names, descriptions, URLs and
+metadata remain in `resources.csv`.
+
+Validation requires every roadmap reference to resolve to a resource ID, every
+resource to appear exactly once and all stage/group IDs to be unique. The
+versioned contract is documented in `roadmap.schema.json`.
+
 ## Generated Awesome README
 
 The root README is a generated strict Awesome-list view. It includes:
 
 - Awesome badge and machine-generated resource/category counts;
-- project branding and positioning as a structured database;
+- project branding and positioning as an interactive roadmap and open dataset;
 - a complete contents section;
 - category and collection navigation;
 - featured resources;
@@ -43,18 +57,32 @@ fails if it is stale. The pinned `awesome-lint` check must pass.
 
 ## Website home page
 
-The home page presents the project as a structured database rather than a
-marketing landing page. It contains:
+The home page is roadmap-first rather than a marketing landing page. It
+contains:
 
-1. a hero search field that routes into the directory query state;
-2. live counts for resources, categories, types, subcategories and countries;
-3. category cards linked to prefiltered directory state;
-4. featured collections;
-5. featured resources;
+1. a roadmap hero with stage/topic counts and primary actions;
+2. the interactive staged roadmap;
+3. topic detail drawers with type-specific guidance and resource links;
+4. browser-local progress controls for `done`, `learning` and `skipped`;
+5. explanatory guidance and clinical-scope cautions;
 6. the complete searchable/filterable directory.
 
-All cards are generated from canonical data. Featured names are presentation
-choices, not additional resource copies.
+All roadmap nodes and directory cards are resolved from canonical data. The
+roadmap may reorder and group resources but never duplicates their content in
+the UI source.
+
+## Roadmap progress tracking
+
+Clicking a roadmap topic opens a detail drawer with its stage/group context,
+resource metadata, concise usage guidance and links to both the interactive
+resource and its catalogue detail page. Users can mark the topic `done`,
+`learning` or `skipped`, or clear the status.
+
+Progress is stored in `localStorage` under
+`awesome-psychology-roadmap-progress`. It never leaves the browser, is not
+synchronised and does not require an account. A progress header exposes done,
+learning, skipped, total-topic and percentage completion counts, plus a reset
+action.
 
 ## Directory search and filters
 
@@ -145,7 +173,9 @@ Public static exports expose the dataset without requiring users to scrape HTML:
 - `/data/resources.csv` — canonical CSV mirror;
 - `/data/resources.json` — parsed JSON records with camelCase properties;
 - `/data/collections.json` — canonical collection definitions;
-- `/data/schema.json` — versioned data contract;
+- `/data/roadmap.json` — canonical roadmap ordering and grouping;
+- `/data/schema.json` — versioned resource data contract;
+- `/data/roadmap.schema.json` — versioned roadmap data contract;
 - `/llms.txt` — generated LLM-oriented project/data manifest;
 - `/sitemap.xml` — crawlable static route list.
 

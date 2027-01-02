@@ -2,7 +2,7 @@
   "name": "@awesome-psychology/landing",
   "version": "0.0.1",
   "private": true,
-  "description": "awesome-psychology \u2014 curated psychology directory (Next.js static export)",
+  "description": "awesome-psychology \u2014 interactive psychology roadmap (Next.js static export)",
   "license": "CC0-1.0",
   "author": {
     "name": "hieudoanm",

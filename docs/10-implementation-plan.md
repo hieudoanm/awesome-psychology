@@ -44,6 +44,19 @@ promise of dates.
 - Added weekly resource-health workflow with machine-readable artifacts.
 - Added generated-output freshness enforcement in CI.
 
+### Phase 5 — Roadmap transformation — complete
+
+- Added canonical `roadmap.json` stage/group ordering over stable resource IDs.
+- Required exact roadmap coverage of every catalogue resource.
+- Added the versioned `roadmap.schema.json` contract and public mirrors.
+- Rebuilt the home page as an interactive staged roadmap.
+- Added topic detail drawers, type-specific guidance and clinical-scope
+  cautions.
+- Added browser-local `done`/`learning`/`skipped` progress tracking without
+  accounts or tracking.
+- Kept the full searchable/filterable directory as the secondary open-data
+  interface.
+
 ## Active quality concerns
 
 These are known gaps that should shape the next work items:

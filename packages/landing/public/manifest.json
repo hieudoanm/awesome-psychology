@@ -1,7 +1,7 @@
 {
   "name": "Awesome Psychology",
   "short_name": "Psychology",
-  "description": "Interactive psychology notes, validated self-report scales and cognitive games.",
+  "description": "An interactive psychology roadmap through notes, self-report scales, reflective practices and cognitive games.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#10182b",

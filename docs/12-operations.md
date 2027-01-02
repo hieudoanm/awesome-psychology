@@ -12,7 +12,8 @@ position.
 
 ## Routine data-change procedure
 
-1. Edit `packages/data/resources.csv` or `packages/data/collections.json`.
+1. Edit `packages/data/resources.csv`, `packages/data/collections.json` or
+   `packages/data/roadmap.json`.
 2. Use authoritative evidence; leave unknown metadata blank.
 3. Validate:
 
@@ -53,11 +54,20 @@ Minimum review checklist:
 - stable lowercase-hyphen ID;
 - evidence for populated access/licence/modality/platform values;
 - `status` remains `unknown` unless actually verified;
-- `last_verified` is set only when the source was actually checked.
+- `last_verified` is set only when the source was actually checked;
+- the resource is mapped exactly once in `roadmap.json`.
 
 Self-submissions receive the same or stricter scrutiny. Watch for
 general-purpose SEO portals, unsupported privacy claims, inflated metrics and
 licences that cover repository text rather than the actual product.
+
+## Maintaining the roadmap
+
+Roadmap changes are editorial structure over stable IDs. Review them for
+learning coherence, factual scope and exact coverage. Moving a resource between
+stages does not require a resource-schema change, but adding a resource without
+mapping it, mapping it twice or referencing a missing ID is a validation
+failure. Regenerate public mirrors after every roadmap edit.
 
 ## Correcting a resource
 

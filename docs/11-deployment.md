@@ -88,7 +88,9 @@ The following files are static assets because they live under
 data/resources.csv
 data/resources.json
 data/collections.json
+data/roadmap.json
 data/schema.json
+data/roadmap.schema.json
 llms.txt
 ```
 
@@ -130,8 +132,13 @@ deployed artifact.
 
 After a production deployment, check:
 
-- the home page loads under `/awesome-psychology/`;
-- a filtered URL such as `/?category=Cognitive%20Games&modality=memory` hydrates correctly;
+- the home page loads under `/awesome-psychology/` and renders the staged
+  roadmap;
+- clicking a roadmap topic opens the detail drawer and a local progress state
+  can be set;
+- `/data/roadmap.json` and `/data/roadmap.schema.json` return JSON;
+- a filtered URL such as
+  `/?category=Cognitive%20Games&modality=memory#directory` hydrates correctly;
 - one resource detail page loads;
 - one collection page loads;
 - `/news/` loads;

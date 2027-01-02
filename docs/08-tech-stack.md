@@ -20,7 +20,8 @@ consistency points. CI provisions Node through `hieudoanm/open.version.manager`.
 
 `@awesome-psychology/data` is dependency-light and framework-independent.
 
-- TypeScript types and parser logic in `resources.ts`;
+- TypeScript types, parser logic and roadmap validation helpers in
+  `resources.ts`/`roadmap.ts`;
 - Node built-ins for filesystem, paths and SQLite;
 - `typescript` and `prettier` as development dependencies;
 - no CSV dependency: the minimal RFC 4180 parser is owned by the project because
@@ -51,8 +52,8 @@ images: {
 }
 ```
 
-Production uses `basePath` and `assetPrefix` of `/awesome-psychology` because
-it is a GitHub Pages project site.
+Production uses `basePath` and `assetPrefix` of `/awesome-psychology` because it
+is a GitHub Pages project site.
 
 ## Testing and quality
 

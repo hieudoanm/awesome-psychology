@@ -1,7 +1,7 @@
 # Contributing to Awesome Psychology
 
-Awesome Psychology is a structured, machine-readable database of the
-psychology ecosystem. The dataset is the product — entries are submitted
+Awesome Psychology is an interactive, machine-readable roadmap and database of
+the psychology ecosystem. The dataset is the product — entries are submitted
 through resource-specific issue forms and reviewed through pull requests.
 
 ## Setup
@@ -31,7 +31,7 @@ Example Org,example-org,"A one-line description",,,Cognitive Games,Attention,unk
 | Column                                                                      | Required | Notes                                                                                                                                                                                                                                                                                   |
 | --------------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `name`                                                                      | yes      | Display name as the organisation/project uses it.                                                                                                                                                                                                                                       |
-| `id`                                                                        | yes      | Stable identifier: lowercase letters, digits and hyphens (e.g. `big-five-inventory`). **Never rename an existing id** — it is the resource's URL (`/resources/<id>`) and collection key. New ids must be unique; check existing ids first.                                                      |
+| `id`                                                                        | yes      | Stable identifier: lowercase letters, digits and hyphens (e.g. `big-five-inventory`). **Never rename an existing id** — it is the resource's URL (`/resources/<id>`) and collection key. New ids must be unique; check existing ids first.                                              |
 | `description`                                                               | yes      | One factual sentence — what it is and what it's for. No marketing copy, no exclamation marks.                                                                                                                                                                                           |
 | `city` / `country`                                                          | optional | Headquarters for organisations; publisher or lead institution for papers; maintainer location for software when known. Leave empty rather than guessing — `Worldwide`/`Global` is only for genuinely distributed communities. Plain English country names (`USA`, `UK`, `Netherlands`). |
 | `category`                                                                  | yes      | Broad domain — reuse an existing value where one fits (see the README's category table).                                                                                                                                                                                                |
@@ -42,15 +42,15 @@ Example Org,example-org,"A one-line description",,,Cognitive Games,Attention,unk
 | `github_url`, `linkedin_url`, `instagram_url`, `twitter_url`, `youtube_url` | optional | Leave empty when not applicable.                                                                                                                                                                                                                                                        |
 | `access`                                                                    | optional | Cost of access: `free`, `freemium`, `paid` or `mixed`. Use authoritative pricing/access documentation; leave empty when unknown or not applicable.                                                                                                                                      |
 | `license`                                                                   | optional | SPDX-style licence identifier for the primary artifact or linked source repository (for example `MIT`, `Apache-2.0`, `GPL-3.0`). Use `other` when a licence exists but is non-standard or not recognised. Leave empty when unknown or not applicable.                                   |
-| `modality`                                                                  | optional | Semicolon-separated lowercase-hyphen psychology modality/method tags. Current controlled values: `assessment`, `attention`, `behavior`, `cognition`, `development`, `memory`, `personality`, `relationships`, `wellbeing`.                    |
+| `modality`                                                                  | optional | Semicolon-separated lowercase-hyphen psychology modality/method tags. Current controlled values: `assessment`, `attention`, `behavior`, `cognition`, `development`, `memory`, `personality`, `relationships`, `wellbeing`.                                                              |
 | `platform`                                                                  | optional | Semicolon-separated lowercase-hyphen implementation language or platform tags (for example `python`, `matlab`, `jupyter`). Use the repository's primary language only when it is meaningful to users.                                                                                   |
 
 - Quote fields containing commas: `"Name, Inc","Does things, well",…`
 - `type` (Software, Paper, Dataset, Company, …) is **derived** from
   category/subcategory — don't add a column for it.
 - Papers about a tool and the tool itself are separate entries (different
-  categories); give them distinct ids (for example, a scale and a paper about that scale can use distinct
-  ids — ids only need to be stable, not pretty).
+  categories); give them distinct ids (for example, a scale and a paper about
+  that scale can use distinct ids — ids only need to be stable, not pretty).
 - No duplicates: check `url` and `id` aren't already listed.
 - Decision metadata must be evidence-based. Populate `access`, `license`,
   `modality` and `platform` only when supported by the primary source, official
@@ -60,11 +60,13 @@ Example Org,example-org,"A one-line description",,,Cognitive Games,Attention,unk
 ### Data contract
 
 `packages/data/schema.json` is the versioned machine-readable contract for the
-CSV and JSON exports. Resource `id` values are permanent identifiers: never
-rename an existing id or reuse it for a different resource. Adding optional
-metadata or vocabulary values is a minor schema change; renaming/removing fields
-or changing their meaning is a major schema change. Empty metadata means
-unknown/unverified/not applicable, so downstream consumers must not infer it.
+CSV and JSON resource exports. `packages/data/roadmap.schema.json` is the
+separate contract for roadmap structure. Resource `id` values are permanent
+identifiers: never rename an existing id or reuse it for a different resource.
+Adding optional metadata or vocabulary values is a minor schema change;
+renaming/removing fields or changing their meaning is a major schema change.
+Empty metadata means unknown/unverified/not applicable, so downstream consumers
+must not infer it.
 
 ### Inclusion criteria
 
@@ -92,9 +94,24 @@ references resources by **id** (not name):
 - A resource may appear in multiple collections.
 - Keep collections focused — relevance over size.
 
+## Roadmap ordering
+
+The learning roadmap lives in `packages/data/roadmap.json`. It orders existing
+resource ids into stages and groups; it must never duplicate resource names,
+descriptions or URLs. Every resource in `resources.csv` must appear exactly
+once, so adding or removing a resource requires a deliberate roadmap update in
+the same pull request.
+
+- Put foundational concepts before measurement and practice where possible.
+- Keep groups small enough to scan and use factual stage outcomes.
+- Do not treat games or screening instruments as medical or cognitive-training
+  guarantees.
+- Run validation after changes; unknown, duplicate or unmapped resource ids fail
+  CI.
+
 ## Regenerating outputs
 
-After editing the CSV or collections, regenerate all derived files:
+After editing the CSV, collections or roadmap, regenerate all derived files:
 
 ```bash
 pnpm --filter @awesome-psychology/data validate   # must pass (warnings OK)
@@ -116,7 +133,8 @@ the regenerated files together with your data change.
 
 ## Layout
 
-- `packages/data/` — the CSV dataset, collections, validator and export scripts.
+- `packages/data/` — the CSV dataset, collections, roadmap structure, validator
+  and export scripts.
 - `packages/landing/` — the site: Next.js 16 static export deployed to GitHub
   Pages.
 - `assets/branding/` — logo SVG sources + `svg-to-png.sh`/`sync-assets.sh`
