@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { Towers } from '../index';
@@ -67,5 +67,24 @@ describe('Towers', () => {
     expect(
       screen.getByRole('button', { name: 'Show solution' })
     ).toBeInTheDocument();
+  });
+
+  it('selects pegs, moves disks, undoes and redoes from the keyboard', () => {
+    const { container } = render(<Towers />);
+    const board = container.firstElementChild;
+    if (!board) throw new Error('Missing Towers board');
+
+    fireEvent.keyDown(board, { key: 'x' });
+    fireEvent.keyDown(board, { key: '0' });
+    fireEvent.keyDown(board, { key: '1' });
+    fireEvent.keyDown(board, { key: '2' });
+
+    expect(screen.getByText('Moves:').parentElement).toHaveTextContent('1');
+
+    fireEvent.keyDown(board, { key: 'u' });
+    expect(screen.getByText('Moves:').parentElement).toHaveTextContent('0');
+
+    fireEvent.keyDown(board, { key: 'r' });
+    expect(screen.getByText('Moves:').parentElement).toHaveTextContent('1');
   });
 });

@@ -1,8 +1,50 @@
 {
   "slug": "psychology",
   "title": "Psychology Roadmap",
-  "description": "A step-by-step interactive path through psychology foundations, clinical literacy, self-assessment, reflective practice and cognitive training.",
+  "description": "A step-by-step interactive path through psychology foundations, research methods, clinical literacy, self-assessment, reflective practice and cognitive training.",
   "stages": [
+    {
+      "id": "survey-the-field",
+      "title": "Survey the field",
+      "summary": "Choose a comprehensive open textbook or course and keep authoritative terminology nearby.",
+      "outcome": "You have a primary survey resource and know where to verify psychological terms.",
+      "groups": [
+        {
+          "id": "primary-surveys",
+          "title": "Primary surveys",
+          "summary": "Pick one main text or course; use the others for alternative explanations and formats.",
+          "resourceIds": [
+            "openstax-psychology-2e",
+            "noba-project",
+            "mit-introduction-to-psychology",
+            "yale-introduction-to-psychology"
+          ]
+        },
+        {
+          "id": "reference-tools",
+          "title": "Reference tools",
+          "summary": "Use authoritative definitions whenever a term is unfamiliar.",
+          "resourceIds": ["apa-dictionary-of-psychology"]
+        }
+      ]
+    },
+    {
+      "id": "research-methods",
+      "title": "Learn research methods",
+      "summary": "Understand measurement, experiments, correlations, ethics and statistics before interpreting psychological claims.",
+      "outcome": "You can evaluate whether a psychological claim is supported by appropriate evidence.",
+      "groups": [
+        {
+          "id": "methods-core",
+          "title": "Methods core",
+          "summary": "A full open textbook paired with the concise introductory chapter.",
+          "resourceIds": [
+            "research-methods-in-psychology",
+            "psychological-research"
+          ]
+        }
+      ]
+    },
     {
       "id": "foundations",
       "title": "Build the foundations",
@@ -25,8 +67,8 @@
     {
       "id": "cognitive-processes",
       "title": "Model cognitive processes",
-      "summary": "Break cognition into the processes that support learning, perception and problem solving.",
-      "outcome": "You can describe how attention, learning, memory, perception and reasoning interact.",
+      "summary": "Break cognition into the processes that support consciousness, learning, perception, intelligence and problem solving.",
+      "outcome": "You can describe how consciousness, attention, learning, memory, perception, intelligence and reasoning interact.",
       "groups": [
         {
           "id": "process-notes",
@@ -39,20 +81,62 @@
             "perception",
             "reasoning"
           ]
+        },
+        {
+          "id": "wider-cognition",
+          "title": "Wider cognition",
+          "summary": "Open chapters for states of mind and complex thought not covered by the interactive notes.",
+          "resourceIds": [
+            "states-of-consciousness",
+            "thinking-and-intelligence"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "personality-emotion-health",
+      "title": "Connect personality, emotion and health",
+      "summary": "Move beyond cognitive processes into stable traits, motivation, emotion, work, stress and health.",
+      "outcome": "You can explain how individual differences, emotions, motivation, stress and work contexts shape behaviour.",
+      "groups": [
+        {
+          "id": "individual-differences",
+          "title": "Individual differences",
+          "summary": "Motivation, emotion and personality as interacting explanations of behaviour.",
+          "resourceIds": ["emotion-and-motivation", "personality"]
+        },
+        {
+          "id": "applied-contexts",
+          "title": "Applied contexts",
+          "summary": "Work, stress, lifestyle and health as applied psychology settings.",
+          "resourceIds": [
+            "industrial-organizational-psychology",
+            "stress-lifestyle-and-health"
+          ]
         }
       ]
     },
     {
       "id": "clinical-literacy",
       "title": "Develop clinical literacy",
-      "summary": "Learn how anxiety and depression are described educationally, then inspect validated screening instruments.",
+      "summary": "Learn how mental disorders and treatment are described educationally before inspecting validated screening instruments.",
       "outcome": "You can distinguish educational screening from diagnosis and interpret common instruments cautiously.",
       "groups": [
         {
           "id": "clinical-concepts",
           "title": "Clinical concepts",
-          "summary": "Conceptual explainers before measurement tools.",
-          "resourceIds": ["anxiety", "depression"]
+          "summary": "Broad disorder literacy before focused anxiety and depression explainers.",
+          "resourceIds": ["psychological-disorders", "anxiety", "depression"]
+        },
+        {
+          "id": "treatment-and-care",
+          "title": "Treatment and care",
+          "summary": "Treatment modalities plus authoritative public-health context.",
+          "resourceIds": [
+            "therapy-and-treatment",
+            "nimh-mental-health-topics",
+            "who-mental-health-fact-sheet"
+          ]
         },
         {
           "id": "clinical-screening",

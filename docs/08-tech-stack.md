@@ -70,7 +70,7 @@ is a GitHub Pages project site.
 | Git hooks            | Husky 9.1.7 + lint-staged 17.7.1                    |
 | Commit format        | commitlint 21.3.0 conventional commits              |
 
-Coverage thresholds are 80% for lines, functions, branches and statements in the
+Coverage thresholds are 90% for lines, functions, branches and statements in the
 landing package.
 
 ## Infrastructure

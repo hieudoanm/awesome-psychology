@@ -117,7 +117,7 @@ Current tests cover areas such as:
 - static page smoke behavior;
 - special files/metadata behavior.
 
-Coverage thresholds are 80% for lines, functions, branches and statements.
+Coverage thresholds are 90% for lines, functions, branches and statements.
 Coverage is a floor, not proof of correctness; meaningful assertions matter more
 than superficial rendering snapshots.
 

@@ -85,8 +85,10 @@ discontinuation.
 
 Current controlled values are:
 
-`assessment`, `attention`, `behavior`, `cognition`, `development`, `memory`,
-`personality`, `relationships`, `wellbeing`.
+`assessment`, `attention`, `behavior`, `clinical`, `cognition`, `consciousness`,
+`development`, `emotion`, `health`, `intelligence`, `memory`, `motivation`,
+`organizational`, `personality`, `relationships`, `research-methods`,
+`wellbeing`.
 
 Adding a modality is a vocabulary/schema change and must be synchronised across
 `schema.json`, validation and documentation.
@@ -237,7 +239,7 @@ and can be regenerated at any time.
 
 ## Schema versioning
 
-`schema.json` currently declares `x-version: 1.0.0` for resources;
+`schema.json` currently declares `x-version: 1.1.0` for resources;
 `roadmap.schema.json` independently declares `x-version: 1.0.0` for roadmap
 structure.
 

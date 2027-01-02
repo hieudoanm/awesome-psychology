@@ -33,9 +33,9 @@ Acceptance criteria:
 
 ### US-2 — Student follows a learning path
 
-> As a student, I want a staged roadmap through notes, practices, assessments
-> and games so that I can choose what to learn next without reading the entire
-> catalogue.
+> As a student, I want a staged roadmap through survey materials, research
+> methods, notes, practices, assessments and games so that I can choose what to
+> learn next without reading the entire catalogue.
 
 Acceptance criteria:
 

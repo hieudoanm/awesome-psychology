@@ -61,7 +61,7 @@ const collectionLines = collections
 
 const llms = `# Awesome Psychology
 
-> An interactive, machine-readable psychology roadmap and catalogue of notes, validated self-report scales, reflective practices and cognitive games with stable identifiers, taxonomy and evidence-based decision metadata. ${items.length} resources in ${listCategories(items).length} categories, maintained as open data.
+> An interactive, machine-readable psychology roadmap and catalogue of open learning materials, notes, validated self-report scales, reflective practices and cognitive games with stable identifiers, taxonomy and evidence-based decision metadata. ${items.length} resources in ${listCategories(items).length} categories, maintained as open data.
 
 - Repository: ${REPO}
 - Site: ${SITE}/

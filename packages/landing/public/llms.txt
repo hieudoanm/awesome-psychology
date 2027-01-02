@@ -1,6 +1,6 @@
 # Awesome Psychology
 
-> An interactive, machine-readable psychology roadmap and catalogue of notes, validated self-report scales, reflective practices and cognitive games with stable identifiers, taxonomy and evidence-based decision metadata. 47 resources in 5 categories, maintained as open data.
+> An interactive, machine-readable psychology roadmap and catalogue of open learning materials, notes, validated self-report scales, reflective practices and cognitive games with stable identifiers, taxonomy and evidence-based decision metadata. 64 resources in 9 categories, maintained as open data.
 
 - Repository: https://github.com/hieudoanm/awesome-psychology
 - Site: https://hieudoanm.github.io/awesome-psychology/

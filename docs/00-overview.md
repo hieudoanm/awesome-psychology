@@ -5,9 +5,9 @@ Product vision and scope for Awesome Psychology.
 ## What it is
 
 Awesome Psychology is an interactive, structured and machine-readable roadmap
-through the psychology learning ecosystem. It covers theory notes, clinical
-explainers, reflective practices, validated self-report scales and cognitive
-games.
+through the psychology learning ecosystem. It covers open textbooks, courses,
+authoritative references, theory notes, clinical explainers, reflective
+practices, validated self-report scales and cognitive games.
 
 The canonical product is data: `packages/data/resources.csv` plus
 `packages/data/collections.json`, `packages/data/roadmap.json` and the versioned
@@ -19,8 +19,8 @@ data mirrors, SQLite export and `llms.txt` are generated or derived views.
 
 A conventional Awesome list is easy to read but hard to maintain and difficult
 to consume programmatically. Psychology resources also span heterogeneous
-artifacts — notes, assessments, practices and interactive exercises — so a flat
-list loses important decision information.
+artifacts — textbooks, courses, references, notes, assessments, practices and
+interactive exercises — so a flat list loses important decision information.
 
 This project makes the catalogue more useful by providing:
 
@@ -46,9 +46,9 @@ environment.
 
 ### Students and educators
 
-Discover theory notes, reflective practices, assessments and games through a
-staged learning roadmap. Collections provide additional curated starting points
-rather than an undifferentiated list.
+Discover survey materials, theory notes, reflective practices, assessments and
+games through a staged learning roadmap. Collections provide additional curated
+starting points rather than an undifferentiated list.
 
 ### Developers and data consumers
 

@@ -66,8 +66,8 @@ describe('solve', () => {
 
   it('returns null for unsolvable puzzle', () => {
     const grid: Grid = Array.from({ length: 9 }, () => Array(9).fill(0));
-    grid[0] = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-    grid[1] = [1, 0, 0, 0, 0, 0, 0, 0, 0];
+    grid[0] = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    grid[1] = [9, 0, 0, 0, 0, 0, 0, 0, 0];
     const result = solve(grid, 3);
     expect(result).toBeNull();
   });

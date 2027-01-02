@@ -11,6 +11,7 @@ import {
 } from 'react-icons/pi';
 import type { Resource } from '@awesome-psychology/data/resources';
 import type { RoadmapStatus } from '@/components/roadmap/roadmap-progress';
+import { TYPE_GUIDANCE } from '@/components/roadmap/roadmap-guidance';
 import { resourcePath } from '@/lib/resources';
 
 export interface RoadmapTopicSelection {
@@ -25,15 +26,6 @@ interface RoadmapDetailProps {
   onClose: () => void;
   onStatus: (topicId: string, status: RoadmapStatus | null) => void;
 }
-
-const TYPE_GUIDANCE: Record<string, string> = {
-  Note: 'Read the interactive note slowly, then write a two-sentence explanation from memory before moving on.',
-  Practice:
-    'Try the practice in a short session, notice what changed, and record one observation before moving on.',
-  Assessment:
-    'Complete the scale educationally, inspect how items and scoring work, and treat the result as a reflective prompt rather than a diagnosis.',
-  Game: 'Play a few focused rounds, identify the cognitive demand being exercised, and stop while attention is still fresh.',
-};
 
 const ACTIONS: {
   status: RoadmapStatus;
@@ -52,7 +44,9 @@ const ACTION_STYLES: Record<RoadmapStatus, string> = {
 };
 
 const needsClinicalCaution = (resource: Resource): boolean =>
-  resource.type === 'Assessment' || resource.category === 'Clinical Notes';
+  resource.type === 'Assessment' ||
+  resource.category === 'Clinical Notes' ||
+  resource.modality.split(';').includes('clinical');
 
 const RoadmapDetail: FC<RoadmapDetailProps> = ({
   topic,

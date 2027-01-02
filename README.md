@@ -1,12 +1,12 @@
 # Awesome Psychology [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-![resources](https://img.shields.io/badge/resources-47-2dd4bf) ![categories](https://img.shields.io/badge/categories-5-7c6cf0) [![Contributors](https://img.shields.io/github/contributors/hieudoanm/awesome-psychology)](https://github.com/hieudoanm/awesome-psychology/graphs/contributors) [![Stars](https://img.shields.io/github/stars/hieudoanm/awesome-psychology?style=flat)](https://github.com/hieudoanm/awesome-psychology)
+![resources](https://img.shields.io/badge/resources-64-2dd4bf) ![categories](https://img.shields.io/badge/categories-9-7c6cf0) [![Contributors](https://img.shields.io/github/contributors/hieudoanm/awesome-psychology)](https://github.com/hieudoanm/awesome-psychology/graphs/contributors) [![Stars](https://img.shields.io/github/stars/hieudoanm/awesome-psychology?style=flat)](https://github.com/hieudoanm/awesome-psychology)
 
 ![Awesome Psychology — an interactive psychology roadmap](assets/branding/svg/og.svg)
 
 An interactive, machine-readable psychology roadmap and catalogue of learning resources.
 
-Follow a staged path through theory notes, clinical explainers, validated self-report scales, reflective practices and cognitive games — with stable identifiers, local progress tracking and reusable open-data exports.
+Follow a staged path through open textbooks and courses, interactive theory notes, clinical explainers, validated self-report scales, reflective practices and cognitive games — with stable identifiers, local progress tracking and reusable open-data exports.
 
 
 ## Contents
@@ -22,30 +22,37 @@ Follow a staged path through theory notes, clinical explainers, validated self-r
 - [Assessment Scales](#assessment-scales)
 - [Clinical Notes](#clinical-notes)
 - [Cognitive Games](#cognitive-games)
+- [Courses](#courses)
 - [Practices](#practices)
+- [References](#references)
+- [Textbook Chapters](#textbook-chapters)
+- [Textbooks](#textbooks)
 - [Theory Notes](#theory-notes)
 - [Inclusion criteria](#inclusion-criteria)
 - [About](#about)
 
 ## Overview
 
-Awesome Psychology is a curated, community-maintained interactive roadmap through psychology learning resources: theory notes, clinical explainers, reflective practices, validated self-report scales and cognitively meaningful games. It is built for students, educators, self-learners, clinicians-in-training and developers exploring how psychological knowledge can be taught interactively.
+Awesome Psychology is a curated, community-maintained interactive roadmap through psychology learning resources: open textbooks and courses, authoritative references, theory notes, clinical explainers, reflective practices, validated self-report scales and cognitively meaningful games. It is built for students, educators, self-learners, clinicians-in-training and developers exploring how psychological knowledge can be taught interactively.
 
 Resources remain structured data — one row per resource in `packages/data/resources.csv` — while `packages/data/roadmap.json` orders every resource into a staged learning path. The website renders that roadmap first, with clickable topic guidance and browser-local progress tracking, followed by the searchable directory. Beyond names, descriptions and links, entries can carry decision metadata such as access cost, license, psychology modality and implementation platform when those facts are supported by authoritative sources. The same canonical data powers CSV, JSON and SQLite exports, making the project reusable as a dataset rather than only readable as a list.
 
 ## At a glance
 
-|                  |              |                       |                  |                   |
-| ---------------- | ------------ | --------------------- | ---------------- | ----------------- |
-| **47** resources | **7** stages | **47** roadmap topics | **5** categories | **7** collections |
+|                  |               |                       |                  |                   |
+| ---------------- | ------------- | --------------------- | ---------------- | ----------------- |
+| **64** resources | **10** stages | **64** roadmap topics | **9** categories | **7** collections |
 
 ## Roadmap
 
-A step-by-step interactive path through psychology foundations, clinical literacy, self-assessment, reflective practice and cognitive training. The roadmap is maintained in `packages/data/roadmap.json` as ordering and grouping over stable resource IDs; every catalogue resource is mapped exactly once.
+A step-by-step interactive path through psychology foundations, research methods, clinical literacy, self-assessment, reflective practice and cognitive training. The roadmap is maintained in `packages/data/roadmap.json` as ordering and grouping over stable resource IDs; every catalogue resource is mapped exactly once.
 
+- [Survey the field](https://hieudoanm.github.io/awesome-psychology/#survey-the-field) - Choose a comprehensive open textbook or course and keep authoritative terminology nearby. _Outcome: You have a primary survey resource and know where to verify psychological terms._
+- [Learn research methods](https://hieudoanm.github.io/awesome-psychology/#research-methods) - Understand measurement, experiments, correlations, ethics and statistics before interpreting psychological claims. _Outcome: You can evaluate whether a psychological claim is supported by appropriate evidence._
 - [Build the foundations](https://hieudoanm.github.io/awesome-psychology/#foundations) - Start with the four major lenses psychologists use to explain mind and behaviour. _Outcome: You can compare biological, cognitive, developmental and social explanations of the same behaviour._
-- [Model cognitive processes](https://hieudoanm.github.io/awesome-psychology/#cognitive-processes) - Break cognition into the processes that support learning, perception and problem solving. _Outcome: You can describe how attention, learning, memory, perception and reasoning interact._
-- [Develop clinical literacy](https://hieudoanm.github.io/awesome-psychology/#clinical-literacy) - Learn how anxiety and depression are described educationally, then inspect validated screening instruments. _Outcome: You can distinguish educational screening from diagnosis and interpret common instruments cautiously._
+- [Model cognitive processes](https://hieudoanm.github.io/awesome-psychology/#cognitive-processes) - Break cognition into the processes that support consciousness, learning, perception, intelligence and problem solving. _Outcome: You can describe how consciousness, attention, learning, memory, perception, intelligence and reasoning interact._
+- [Connect personality, emotion and health](https://hieudoanm.github.io/awesome-psychology/#personality-emotion-health) - Move beyond cognitive processes into stable traits, motivation, emotion, work, stress and health. _Outcome: You can explain how individual differences, emotions, motivation, stress and work contexts shape behaviour._
+- [Develop clinical literacy](https://hieudoanm.github.io/awesome-psychology/#clinical-literacy) - Learn how mental disorders and treatment are described educationally before inspecting validated screening instruments. _Outcome: You can distinguish educational screening from diagnosis and interpret common instruments cautiously._
 - [Assess and reflect](https://hieudoanm.github.io/awesome-psychology/#self-assessment-practice) - Use structured self-report instruments and reflective practices to examine personality, relationships and wellbeing. _Outcome: You can use self-assessment as a reflective prompt while recognising its limits._
 - [Train attention](https://hieudoanm.github.io/awesome-psychology/#attention-training) - Practise sustained attention, inhibition and visual tracking with short interactive games. _Outcome: You can connect game demands to the attention systems introduced earlier._
 - [Train memory](https://hieudoanm.github.io/awesome-psychology/#memory-training) - Exercise working memory, recognition and recall through progressively different game mechanics. _Outcome: You can distinguish rehearsal, updating, recognition and free recall in practice._
@@ -60,7 +67,11 @@ _Open the [interactive roadmap](https://hieudoanm.github.io/awesome-psychology/#
 | Assessment Scales |         8 |
 | Clinical Notes    |         2 |
 | Cognitive Games   |        25 |
+| Courses           |         2 |
 | Practices         |         3 |
+| References        |         3 |
+| Textbook Chapters |         9 |
+| Textbooks         |         3 |
 | Theory Notes      |         9 |
 
 ## Featured collections
@@ -112,19 +123,19 @@ The full catalogue below is generated from `packages/data/resources.csv` and pow
 
 ### Clinical
 
-- [Generalized Anxiety Disorder Scale](https://hieudoanm.github.io/awesome-psychology/games/psychology/anxiety/generalized-anxiety-disorder/) - Screen anxiety symptoms with the GAD-7. · (access:free · license:CC0-1.0 · platform:nextjs/react/typescript · modality:assessment/wellbeing).
-- [Beck Depression Inventory](https://hieudoanm.github.io/awesome-psychology/games/psychology/depression/beck-depression-inventory/) - Screen depression symptoms with the BDI-II. · (access:free · license:CC0-1.0 · platform:nextjs/react/typescript · modality:assessment/wellbeing).
-- [Patient Health Questionnaire](https://hieudoanm.github.io/awesome-psychology/games/psychology/depression/patient-health-questionnaire/) - Screen depression symptoms with the PHQ-9. · (access:free · license:CC0-1.0 · platform:nextjs/react/typescript · modality:assessment/wellbeing).
+- [Generalized Anxiety Disorder Scale](https://hieudoanm.github.io/awesome-psychology/games/psychology/anxiety/generalized-anxiety-disorder/) - Screen anxiety symptoms with the GAD-7. · (access:free · license:CC0-1.0 · platform:nextjs/react/typescript · modality:clinical/assessment/wellbeing).
+- [Beck Depression Inventory](https://hieudoanm.github.io/awesome-psychology/games/psychology/depression/beck-depression-inventory/) - Screen depression symptoms with the BDI-II. · (access:free · license:CC0-1.0 · platform:nextjs/react/typescript · modality:clinical/assessment/wellbeing).
+- [Patient Health Questionnaire](https://hieudoanm.github.io/awesome-psychology/games/psychology/depression/patient-health-questionnaire/) - Screen depression symptoms with the PHQ-9. · (access:free · license:CC0-1.0 · platform:nextjs/react/typescript · modality:clinical/assessment/wellbeing).
 
 ## Clinical Notes
 
 ### Anxiety
 
-- [Anxiety](https://hieudoanm.github.io/awesome-psychology/games/psychology/anxiety/) - Clinical anxiety definition screening and treatment. · (access:free · license:CC0-1.0 · platform:nextjs/react/typescript · modality:assessment/wellbeing).
+- [Anxiety](https://hieudoanm.github.io/awesome-psychology/games/psychology/anxiety/) - Clinical anxiety definition screening and treatment. · (access:free · license:CC0-1.0 · platform:nextjs/react/typescript · modality:clinical/assessment/wellbeing).
 
 ### Depression
 
-- [Depression](https://hieudoanm.github.io/awesome-psychology/games/psychology/depression/) - Clinical depression definition screening and treatment. · (access:free · license:CC0-1.0 · platform:nextjs/react/typescript · modality:assessment/wellbeing).
+- [Depression](https://hieudoanm.github.io/awesome-psychology/games/psychology/depression/) - Clinical depression definition screening and treatment. · (access:free · license:CC0-1.0 · platform:nextjs/react/typescript · modality:clinical/assessment/wellbeing).
 
 ## Cognitive Games
 
@@ -168,6 +179,13 @@ The full catalogue below is generated from `packages/data/resources.csv` and pow
 - [T3 Tic-Tac-Toe](https://hieudoanm.github.io/awesome-psychology/games/psychology/cognitive/reasoning/tic-tac-toe/t3/) - Play a compact tactical tic-tac-toe variant. · (access:free · license:CC0-1.0 · platform:nextjs/react/typescript · modality:cognition).
 - [Wild Tic-Tac-Toe](https://hieudoanm.github.io/awesome-psychology/games/psychology/cognitive/reasoning/tic-tac-toe/wild/) - Play tic-tac-toe with flexible piece ownership. · (access:free · license:CC0-1.0 · platform:nextjs/react/typescript · modality:cognition).
 
+## Courses
+
+### General Psychology
+
+- [MIT Introduction to Psychology](https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/) - Independent-study psychology course with lectures exams and readings. · (access:free · license:CC-BY-NC-SA-4.0 · platform:web · modality:cognition/development/personality/wellbeing).
+- [Yale Introduction to Psychology](https://oyc.yale.edu/introduction-psychology/psyc-110) - Video course surveying thought behavior development and individual differences. · (access:free · license:CC-BY-NC-SA-3.0 · platform:web · modality:cognition/development/personality/wellbeing).
+
 ## Practices
 
 ### Counselling
@@ -181,6 +199,63 @@ The full catalogue below is generated from `packages/data/resources.csv` and pow
 ### Mindfulness
 
 - [Mindfulness](https://hieudoanm.github.io/awesome-psychology/games/psychology/mindfulness/) - Present-moment attention evidence and limits. · (access:free · license:CC0-1.0 · platform:nextjs/react/typescript · modality:attention/wellbeing).
+
+## References
+
+### Terminology
+
+- [APA Dictionary of Psychology](https://dictionary.apa.org/) - Authoritative free definitions across psychology subfields. · (access:free · platform:web).
+
+### Mental Health
+
+- [NIMH Mental Health Topics](https://www.nimh.nih.gov/health/topics) - Authoritative information on disorders treatments and research. · (access:free · platform:web · modality:clinical/wellbeing).
+- [WHO Mental Health Fact Sheet](https://www.who.int/news-room/fact-sheets/detail/mental-health-strengthening-our-response) - Global public-health overview of mental health risks care and prevention. · (access:free · platform:web · modality:clinical/health/wellbeing).
+
+## Textbook Chapters
+
+### Research Methods
+
+- [Psychological Research](https://openstax.org/books/psychology-2e/pages/2-introduction) - Open chapter on science measurement ethics and research design. · (access:free · license:CC-BY-NC-SA-4.0 · platform:web · modality:research-methods).
+
+### Consciousness
+
+- [States of Consciousness](https://openstax.org/books/psychology-2e/pages/4-introduction) - Open chapter on sleep dreams hypnosis and altered states. · (access:free · license:CC-BY-NC-SA-4.0 · platform:web · modality:cognition/consciousness).
+
+### Cognition
+
+- [Thinking and Intelligence](https://openstax.org/books/psychology-2e/pages/7-introduction) - Open chapter on problem solving intelligence and judgement. · (access:free · license:CC-BY-NC-SA-4.0 · platform:web · modality:cognition/intelligence).
+
+### Emotion and Motivation
+
+- [Emotion and Motivation](https://openstax.org/books/psychology-2e/pages/10-introduction) - Open chapter on drives hunger sexuality and emotional experience. · (access:free · license:CC-BY-NC-SA-4.0 · platform:web · modality:emotion/motivation).
+
+### Personality
+
+- [Personality](https://openstax.org/books/psychology-2e/pages/11-introduction) - Open chapter on personality theory traits culture and assessment. · (access:free · license:CC-BY-NC-SA-4.0 · platform:web · modality:personality).
+
+### Work and Health
+
+- [Industrial-Organizational Psychology](https://openstax.org/books/psychology-2e/pages/13-introduction) - Open chapter on psychology in work and organisations. · (access:free · license:CC-BY-NC-SA-4.0 · platform:web · modality:behavior/organizational).
+- [Stress Lifestyle and Health](https://openstax.org/books/psychology-2e/pages/14-introduction) - Open chapter on stress coping lifestyle and health psychology. · (access:free · license:CC-BY-NC-SA-4.0 · platform:web · modality:health/wellbeing).
+
+### Mental Health
+
+- [Psychological Disorders](https://openstax.org/books/psychology-2e/pages/15-introduction) - Open chapter on classification causes and major mental disorders. · (access:free · license:CC-BY-NC-SA-4.0 · platform:web · modality:clinical/wellbeing).
+
+### Treatment
+
+- [Therapy and Treatment](https://openstax.org/books/psychology-2e/pages/16-introduction) - Open chapter on psychotherapy medication and treatment systems. · (access:free · license:CC-BY-NC-SA-4.0 · platform:web · modality:clinical/wellbeing).
+
+## Textbooks
+
+### General Psychology
+
+- [OpenStax Psychology 2e](https://openstax.org/details/books/psychology-2e) - Comprehensive open introductory psychology textbook. · (access:free · license:CC-BY-NC-SA-4.0 · platform:web · modality:cognition/development/personality/wellbeing).
+- [Noba Project](https://nobaproject.com/) - Expert-written modular open psychology textbooks. · (access:free · license:CC-BY-NC-SA-4.0 · platform:web · modality:cognition/development/personality/wellbeing).
+
+### Research Methods
+
+- [Research Methods in Psychology](https://kpu.pressbooks.pub/psychmethods4e/) - Peer-reviewed open textbook for psychological research methods. · (access:free · license:CC-BY-NC-SA-4.0 · platform:web · modality:research-methods).
 
 ## Theory Notes
 
@@ -203,7 +278,7 @@ The full catalogue below is generated from `packages/data/resources.csv` and pow
 
 ## Contributing
 
-Help grow the interactive psychology roadmap and catalogue. Contributions of useful educational notes, evidence-based self-report instruments and cognitively meaningful interactive exercises are welcome — use the resource-specific issue forms to submit a resource, correct metadata or report a stale entry, or add it directly in a pull request.
+Help grow the interactive psychology roadmap and catalogue. Contributions of useful open learning materials, educational notes, evidence-based self-report instruments and cognitively meaningful interactive exercises are welcome — use the resource-specific issue forms to submit a resource, correct metadata or report a stale entry, or add it directly in a pull request.
 
 - Entries live in `packages/data/resources.csv` — one row per resource, see [CONTRIBUTING.md](CONTRIBUTING.md) for the format.
 - Curated collections live in `packages/data/collections.json`.

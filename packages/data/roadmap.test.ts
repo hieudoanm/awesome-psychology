@@ -31,8 +31,11 @@ describe('roadmap definition', () => {
     assert.deepEqual(
       roadmap.stages.map((stage) => stage.id),
       [
+        'survey-the-field',
+        'research-methods',
         'foundations',
         'cognitive-processes',
+        'personality-emotion-health',
         'clinical-literacy',
         'self-assessment-practice',
         'attention-training',

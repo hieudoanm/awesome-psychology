@@ -247,7 +247,7 @@ ${badge('resources', String(items.length), '2dd4bf')} ${badge('categories', Stri
 
 An interactive, machine-readable psychology roadmap and catalogue of learning resources.
 
-Follow a staged path through theory notes, clinical explainers, validated self-report scales, reflective practices and cognitive games — with stable identifiers, local progress tracking and reusable open-data exports.
+Follow a staged path through open textbooks and courses, interactive theory notes, clinical explainers, validated self-report scales, reflective practices and cognitive games — with stable identifiers, local progress tracking and reusable open-data exports.
 
 
 ## Contents
@@ -256,7 +256,7 @@ ${contents}
 
 ## Overview
 
-Awesome Psychology is a curated, community-maintained interactive roadmap through psychology learning resources: theory notes, clinical explainers, reflective practices, validated self-report scales and cognitively meaningful games. It is built for students, educators, self-learners, clinicians-in-training and developers exploring how psychological knowledge can be taught interactively.
+Awesome Psychology is a curated, community-maintained interactive roadmap through psychology learning resources: open textbooks and courses, authoritative references, theory notes, clinical explainers, reflective practices, validated self-report scales and cognitively meaningful games. It is built for students, educators, self-learners, clinicians-in-training and developers exploring how psychological knowledge can be taught interactively.
 
 Resources remain structured data — one row per resource in \`packages/data/resources.csv\` — while \`packages/data/roadmap.json\` orders every resource into a staged learning path. The website renders that roadmap first, with clickable topic guidance and browser-local progress tracking, followed by the searchable directory. Beyond names, descriptions and links, entries can carry decision metadata such as access cost, license, psychology modality and implementation platform when those facts are supported by authoritative sources. The same canonical data powers CSV, JSON and SQLite exports, making the project reusable as a dataset rather than only readable as a list.
 
@@ -299,7 +299,7 @@ ${sections}
 
 ## Contributing
 
-Help grow the interactive psychology roadmap and catalogue. Contributions of useful educational notes, evidence-based self-report instruments and cognitively meaningful interactive exercises are welcome — use the resource-specific issue forms to submit a resource, correct metadata or report a stale entry, or add it directly in a pull request.
+Help grow the interactive psychology roadmap and catalogue. Contributions of useful open learning materials, educational notes, evidence-based self-report instruments and cognitively meaningful interactive exercises are welcome — use the resource-specific issue forms to submit a resource, correct metadata or report a stale entry, or add it directly in a pull request.
 
 - Entries live in \`packages/data/resources.csv\` — one row per resource, see [CONTRIBUTING.md](CONTRIBUTING.md) for the format.
 - Curated collections live in \`packages/data/collections.json\`.

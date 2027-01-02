@@ -14,6 +14,7 @@ implementation platform when evidence supports it.
 The dataset intentionally includes heterogeneous resource types. Coarse types
 are derived rather than hand-maintained:
 
+- open textbooks, textbook chapters, courses and authoritative references;
 - theory and clinical notes across major psychology domains;
 - reflective practices such as mindfulness, journaling and counselling
   education;
@@ -26,12 +27,13 @@ records because they represent different artifacts.
 
 ## Canonical roadmap
 
-`roadmap.json` orders every resource into seven staged learning phases:
-foundations, cognitive processes, clinical literacy, self-assessment and
-reflective practice, attention training, memory training and reasoning training.
-Stages contain focused groups and concise outcomes. The file stores ordering,
-grouping and educational structure only — resource names, descriptions, URLs and
-metadata remain in `resources.csv`.
+`roadmap.json` orders every resource into ten staged learning phases: field
+survey, research methods, foundations, cognitive processes, personality/
+emotion/health, clinical literacy, self-assessment and reflective practice,
+attention training, memory training and reasoning training. Stages contain
+focused groups and concise outcomes. The file stores ordering, grouping and
+educational structure only — resource names, descriptions, URLs and metadata
+remain in `resources.csv`.
 
 Validation requires every roadmap reference to resolve to a resource ID, every
 resource to appear exactly once and all stage/group IDs to be unique. The

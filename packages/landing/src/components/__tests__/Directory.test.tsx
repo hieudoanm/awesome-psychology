@@ -144,4 +144,51 @@ describe('Directory', () => {
     });
     window.history.replaceState(null, '', '/');
   });
+
+  it('hydrates every filter from a shareable URL', async () => {
+    window.history.replaceState(
+      null,
+      '',
+      '/?q=alpha&category=Cognitive%20Games&type=game&country=UK&access=free&license=MIT&modality=memory&platform=react#directory'
+    );
+    render(<Directory items={ITEMS} categories={CATS} types={TYPES} />);
+
+    await waitFor(() => {
+      expect(screen.queryByText('Alpha Game')).toBeTruthy();
+      expect(screen.queryByText('Beta Scale')).toBeNull();
+    });
+    expect(window.location.search).toContain('country=UK');
+    expect(window.location.search).toContain('modality=memory');
+    window.history.replaceState(null, '', '/');
+  });
+
+  it('renders sparse resources with general grouping and no country filter', async () => {
+    const sparse = [
+      {
+        id: 'sparse',
+        slug: 'sparse',
+        name: 'Sparse Reference',
+        description: 'sparse desc',
+        city: '',
+        country: '',
+        category: 'References',
+        subcategory: '',
+        type: 'Reference',
+        status: 'active',
+        url: 'https://sparse.test',
+      },
+    ] as never[];
+
+    render(
+      <Directory
+        items={sparse}
+        categories={['References'] as never[]}
+        types={['Reference'] as never[]}
+      />
+    );
+
+    expect(await screen.findByText('Sparse Reference')).toBeTruthy();
+    expect(screen.getByText('General')).toBeTruthy();
+    expect(screen.queryByLabelText('Filter by country')).toBeNull();
+  });
 });

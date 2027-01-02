@@ -106,6 +106,10 @@ describe('deriveType', () => {
     assert.equal(deriveType('Practices', 'Mindfulness'), 'Practice');
     assert.equal(deriveType('Assessment Scales', 'Clinical'), 'Assessment');
     assert.equal(deriveType('Cognitive Games', 'Memory'), 'Game');
+    assert.equal(deriveType('Textbooks', 'General Psychology'), 'Textbook');
+    assert.equal(deriveType('Textbook Chapters', 'Personality'), 'Chapter');
+    assert.equal(deriveType('Courses', 'General Psychology'), 'Course');
+    assert.equal(deriveType('References', 'Terminology'), 'Reference');
     assert.equal(deriveType('Other', 'Miscellaneous'), 'Miscellaneous');
   });
 });

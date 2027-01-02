@@ -8,9 +8,9 @@ import {
 } from '@/lib/roadmap';
 
 describe('roadmap resolution', () => {
-  it('resolves every catalogue resource into seven ordered stages', () => {
+  it('resolves every catalogue resource into ten ordered stages', () => {
     const roadmap = getRoadmap();
-    expect(roadmap.stages).toHaveLength(7);
+    expect(roadmap.stages).toHaveLength(10);
     expect(countRoadmapTopics()).toBe(getResources().length);
     expect(new Set(getRoadmapTopics().map((topic) => topic.id)).size).toBe(
       getResources().length
@@ -19,13 +19,19 @@ describe('roadmap resolution', () => {
 
   it('preserves resource order within each stage', () => {
     const roadmap = getRoadmap();
-    expect(roadmap.stages[0].groups[0].resources.map((r) => r.id)).toEqual([
+    const foundations = roadmap.stages.find(
+      (stage) => stage.id === 'foundations'
+    );
+    const reasoning = roadmap.stages.find(
+      (stage) => stage.id === 'reasoning-training'
+    );
+    expect(foundations?.groups[0].resources.map((r) => r.id)).toEqual([
       'biological-psychology',
       'cognitive-psychology',
       'developmental-psychology',
       'social-psychology',
     ]);
-    expect(countStageTopics(roadmap.stages[6])).toBe(18);
+    expect(reasoning && countStageTopics(reasoning)).toBe(18);
   });
 
   it('resolves rich resource metadata rather than copying it', () => {

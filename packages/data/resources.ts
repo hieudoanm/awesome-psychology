@@ -108,6 +108,10 @@ export const deriveType = (category: string, subcategory: string): string => {
   if (category === 'Practices') return 'Practice';
   if (category === 'Assessment Scales') return 'Assessment';
   if (category === 'Cognitive Games') return 'Game';
+  if (category === 'Textbooks') return 'Textbook';
+  if (category === 'Textbook Chapters') return 'Chapter';
+  if (category === 'Courses') return 'Course';
+  if (category === 'References') return 'Reference';
   return subcategory || 'Resource';
 };
 
